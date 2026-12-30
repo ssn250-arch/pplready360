@@ -15,7 +15,7 @@ const fahami = (() => {
     <path stroke="#4a6882" stroke-width="3" d="M27 31h37m-37 9h54m-54 7h32"/><path stroke="#148579" stroke-width="2" fill="none" d="M26 63q17-25 8 1l10-6-1 5 12-3"/>
     <g class="fhSeal"><path fill="#ed9952" d="M71 65l-6 23 11-6 7 10 5-26z"/><circle cx="80" cy="61" r="15" fill="#ffda79" stroke="#ce822c" stroke-width="2"/><path d="M73 61l5 5 9-10" stroke="#784110" stroke-width="3" fill="none"/></g></svg>`
   const pick=(key,i,name,on)=>`<button data-f="${key}" data-i="${i}" aria-pressed="${on}">${name}</button>`
-  const role=i=>`<div class="appear"><b>${roles[i][1]}</b> · ${roles[i][2]}</div>`
+  const role=i=>`<div class="appear"><b>${roles[i][1]}</b><span class="role-sep"> · </span>${roles[i][2]}</div>`
   function cert(){
     return `<div class="board">
       <div class="origin">SIKR03 · Teknologi Komputer Rangkaian</div>

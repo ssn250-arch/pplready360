@@ -1,4 +1,4 @@
-PPLReady v1.10 — ADTEC JTM Kampus Sandakan
+PPLReady v1.11 — ADTEC JTM Kampus Sandakan
 1. Extract ZIP. Open index.html for a local preview.
 2. Netlify: open app.netlify.com/drop and drag the extracted folder containing index.html.
 3. Open the assigned URL and test on desktop and mobile. No build or database required.
