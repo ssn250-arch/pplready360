@@ -1,0 +1,37 @@
+body{background:radial-gradient(ellipse at 80% 8%,#c7f4ee,transparent 49%),radial-gradient(ellipse at 25% 70%,#dae6ff,transparent 58%),#f4f8fd;background-attachment:fixed}
+.site-header,#navigation,.site-footer{background:#ffffffbd;backdrop-filter:blur(22px);border-color:#fff}
+.sidebar-title,.content-shell:has(.welcome) .context-bar{display:none}
+.nav-group{margin-bottom:10px}.nav-label{color:#50647b}.nav-item{font-size:14px}.nav-item.active{background:#cff5ed}
+.welcome,.pathhead,.welcome button,.step,.metrics button,.med,.float,.seal{display:flex;align-items:center}
+.welcome,.pathhead{justify-content:space-between;gap:8px}
+.welcome{margin:3px 0 18px}.welcome h1{font-size:clamp(23px,2.2vw,32px);letter-spacing:-1px;line-height:1.2;margin:0;color:#102e49}
+.welcome button{gap:7px;background:#ffffffa6;color:#075e5c;border:1px solid white;font-size:14px}
+.welcome svg,.metrics svg,.art svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.focusbox{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;background:radial-gradient(ellipse at 85% 120%,#16b6ad,transparent 51%),linear-gradient(114deg,#0c2347,#104764 60%,#086470);box-shadow:0 14px 32px #0a49601c,inset 0 1px 1px #ffffff66;color:white}
+.focusbox:before{content:"";position:absolute;inset:0;background:linear-gradient(#a4faff20 1px,transparent 1px),linear-gradient(90deg,#a4faff20 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent 29%,black);z-index:-1}
+.lesson{padding:32px 4%;width:65%}.cap{text-transform:uppercase;font-weight:750;font-size:12px;letter-spacing:1.5px;color:#8ef2dc}
+.lesson h2{font-size:clamp(28px,3vw,44px);letter-spacing:-1.4px;margin:9px 0;line-height:1.14;color:white}.lesson p{margin:0 0 22px;font-size:16px;line-height:1.5;color:#e4f4ff;max-width:490px}
+.lesson button{background:#8ef8dc;color:#073643;border:0;padding:10px 20px;border-radius:12px;font-size:15px;font-weight:750}.lesson button span{margin-left:12px;font-size:19px}
+.art{position:absolute;width:320px;height:260px;right:5%;top:50%;transform:translateY(-50%);pointer-events:none}
+.diploma,.float,.orbit{position:absolute}
+.orbit{inset:12px 38px;border-radius:50%;border:1px solid #8fffff57;box-shadow:0 0 0 26px #76fff50a,0 0 0 27px #c8ffff20,0 0 0 62px #83ffff08;background:radial-gradient(#6cfff998,transparent 70%)}
+.diploma{width:138px;height:170px;top:44px;left:87px;transform:rotate(10deg);border:2px solid #eaffff;border-radius:17px;background:linear-gradient(140deg,#fff,#96e5ef);box-shadow:3px 5px #51c3ce,10px 20px 30px #00204566;padding:21px}
+.seal,.float,.med{justify-content:center}
+.seal{margin:0 auto 15px;color:#057d89}.seal svg{width:46px;height:46px}
+.diploma em{display:block;background:#338ea87a;height:6px;margin:8px auto;border-radius:8px}.diploma em:first-of-type{width:64%;background:#116481}.diploma em:last-of-type{width:78%}
+.float{width:62px;height:62px;background:linear-gradient(135deg,#ffffff64,#afffff12);border:1px solid #ffffff9e;box-shadow:0 9px 18px #05345045,inset 0 0 7px #ffffff40;border-radius:17px;backdrop-filter:blur(12px)}
+.float svg{width:32px;height:32px}.a{left:31px;top:64px;transform:rotate(-12deg)}.b{right:16px;top:30px;transform:rotate(13deg)}.c{right:63px;bottom:32px;border-radius:50%;background:linear-gradient(140deg,#82ffe6,#00b49e);font-size:38px;font-weight:850;color:#06485d}
+.panels{display:grid;grid-template-columns:1.72fr 1fr;gap:26px}
+.pathhead{margin:25px 0 13px;min-height:32px}.pathhead h2{font-size:21px;letter-spacing:-.55px;margin:0}.pathhead span{font-size:13px;color:#376070;font-weight:600}
+.steps{display:grid;gap:10px}
+.step,.metrics,.review,.noss{background:#ffffffc9;backdrop-filter:blur(16px);border:1px solid white;box-shadow:0 4px 16px #15416f09;border-radius:16px}
+.step,.metrics button,.noss{text-align:left;width:100%;color:#153047;white-space:normal}
+.step{padding:17px;gap:14px;line-height:1.4}.step b,.med{flex:none;width:38px;height:38px;background:#e9eff8;color:#45607a;border-radius:12px;text-align:center;line-height:38px}
+.step.current{border-color:#25ac9b;background:#effffb}.current b,.finished b{background:#087f76;color:white}
+.step strong{font-size:16px}.step small,.metrics p{display:block;font-size:14px;color:#4b6276;font-weight:450;margin-top:4px}.step i{margin-left:auto;font-size:24px;font-style:normal;color:#2b6973}
+.metrics{padding:4px 19px}.metrics button{gap:13px;background:transparent;border:0;border-bottom:1px solid #dfe8f1;border-radius:0;padding:16px 0;font-size:14px}.measure{flex:1}.measure strong{display:block;font-size:19px}.measure small{font-size:14px;color:#536b80}.measure .progress{margin:6px 0 0;height:6px;background:#dee9ef}.med{background:#dcf7ef;color:#08796f}.metrics button:nth-child(2) .med{background:#e4eeff;color:#2960b9}.metrics button:nth-child(3) .med{background:#f0eaff;color:#7446c3}.metrics button:nth-child(4) .med{background:#fff0d6;color:#9c5e08}
+.metrics p{font-size:13px;margin:13px 0}.review,.noss{padding:20px;margin-top:18px}.noss{font-size:14px;font-weight:500}.noss strong{display:block;font-size:20px;color:#066b6b}.review p{margin:5px 0 15px}
+@media(max-width:1130px){.art{right:0;transform:translateY(-50%) scale(.8)}.panels{gap:16px;grid-template-columns:1.5fr 1fr}}
+@media(max-width:760px){.panels{grid-template-columns:1fr;gap:0}.lesson{width:69%}.art{right:-54px;transform:translateY(-50%) scale(.62)}}
+@media(max-width:560px){.art{right:-102px;top:56px;transform:translateY(-50%) scale(.33)}.lesson{width:100%;padding:23px 19px}.lesson h2{max-width:73%;font-size:26px;letter-spacing:-.7px;margin:10px 0 16px}.lesson p{font-size:15px}.cap{font-size:10px}.welcome button{padding:7px;font-size:12px;gap:4px}.welcome h1{font-size:21px}.welcome{margin:0 0 14px}.pathhead h2{font-size:18px}.pathhead span{font-size:12px}.step{padding:14px 12px;gap:11px}.step b{width:32px;height:32px;line-height:32px}.step strong{font-size:15px}.step small{font-size:13px}.focusbox{border-radius:18px}#navigation{background:#faffff}}
+@media(max-width:365px){.welcome svg,.art{display:none}.lesson h2{max-width:none}.pathhead{flex-wrap:wrap}}
