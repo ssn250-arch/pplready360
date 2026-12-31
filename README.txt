@@ -1,4 +1,4 @@
-PPLReady v1.11 — ADTEC JTM Kampus Sandakan
+PPLReady v1.12 — ADTEC JTM Kampus Sandakan
 1. Extract ZIP. Open index.html for a local preview.
 2. Netlify: open app.netlify.com/drop and drag the extracted folder containing index.html.
 3. Open the assigned URL and test on desktop and mobile. No build or database required.
@@ -21,3 +21,8 @@ V1.4 — Learning Experience Edition
 v1.5 — Dashboard dan 8 langkah ulang kaji
 Deploy folder ini ke site Netlify sedia ada pplready360.netlify.app. URL preview perkongsian telah ditetapkan untuk domain ini. Untuk domain lain ikut arahan SETUP-SHARE di atas.
 Pelajar boleh terus pilih topik atau ikut langkah yang dicadangkan. Di bawah setiap bahagian, jawab soalan Semak diri sebelum menandakan selesai. Tanda ini ialah rekod kendiri sahaja. Untuk ulang, buka langkah yang selesai dan pilih Tandakan untuk ulang kaji. Rekod v1.4 dikekalkan pada browser dan domain yang sama. Lapan tanda kendiri baharu bermula kosong.
+
+v1.12
+- Cari dengan ikon kanta pembesar atau Ctrl+K / Command+K. Taip kod, topik atau nama menu. Gunakan anak panah dan Enter untuk memilih.
+- Tekan ikon paparan untuk memilih Auto, Cerah atau Gelap dan melaras ketelusan navigasi. Tetapan akses peranti boleh mengehadkan ketelusan.
+- Pada skrin 960px ke atas, gunakan butang di kiri PPLReady untuk mengecilkan sidebar.

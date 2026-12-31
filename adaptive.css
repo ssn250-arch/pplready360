@@ -1,0 +1,213 @@
+/* Navigation floats above opaque study surfaces. */
+:root{--glass-opacity:.856;--tint:248 252 255;--paper:#fff;--base:#eff3f8;--group:#e2e9f1;--lift:#fff;--pick:#d3f4ea;--on-pick:#00665c;--rim:#ffffffed;--sheen:#ffffffb5;--depth:0 8px 28px #233d6110,0 1px 4px #2f4b6b09;--edge:#172d4612;--key:#087c70;--ink:#102338;--muted:#51657a}
+html[data-theme=dark]{--tint:21 34 50;--paper:#152334;--base:#091422;--group:#243548;--lift:#3a536e;--pick:#134540;--on-pick:#8af4da;--rim:#ffffff21;--sheen:#ffffff15;--edge:#ffffff12;--depth:0 10px 32px #0002;--key:#79edcf}
+html{scroll-padding-top:calc(var(--header-h) + 15px)}
+:root body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 92% -6%,#31c9ac22,transparent 50%),radial-gradient(ellipse at 0 64%,#599afc13,transparent 43%),var(--base);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+:root button{touch-action:manipulation}
+:root :is(button,input,select,summary){-webkit-tap-highlight-color:transparent}
+:root :focus-visible{outline:3px solid #278dcc;outline-offset:2px}
+:root :is(.site-header,#dock,#drawer,.theme-panel,#finder),:root .workspace>#navigation{
+ background:rgb(var(--tint)/var(--glass-opacity));-webkit-backdrop-filter:blur(28px) saturate(165%);backdrop-filter:blur(28px) saturate(165%);border:1px solid var(--rim);box-shadow:inset 0 1px 1px var(--sheen),var(--depth);color:var(--ink)
+}
+:root .site-header{border:0;border-bottom:1px solid var(--edge);box-shadow:none}
+:root .site-header .wrap{gap:12px}
+:root .site-header .campus-name{margin-left:5px;padding-left:17px}
+:root .site-header .header-actions{gap:7px}
+:root .site-header .header-actions>button,:root .site-header #theme-picker summary,:root .site-header #rail-switch{
+ border:1px solid var(--edge);border-radius:99px;min-height:42px;height:42px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:7px;background:rgb(var(--tint)/.55);color:var(--ink);font-size:13px;font-weight:600
+}
+:root .site-header #rail-switch{padding:0;width:42px;flex:none}
+#rail-switch svg,#finder svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+:root .site-header .header-actions>button[hidden]{display:none}
+:root #theme-picker .theme-panel{border-radius:23px;top:calc(100% + 12px);width:268px;background:rgb(var(--tint)/.97)}
+:root #theme-picker .theme-panel button{border-radius:14px;min-height:44px}
+.tint-box{font-weight:600;font-size:13px;display:flex;justify-content:space-between;padding:10px 9px 0}
+#tint-value{color:var(--key);font-variant-numeric:tabular-nums}
+:root #tint{width:calc(100% - 18px);margin:0 9px;padding:0;min-height:36px;border:0;accent-color:#0b9e88;background:none;cursor:pointer}
+:root #finder{top:max(10vh,env(safe-area-inset-top));margin:0 auto;max-height:75dvh;width:min(570px,94vw);padding:12px;border-radius:28px;overflow:hidden}
+#finder[open]{display:flex;flex-direction:column}
+#finder::backdrop{background:#00132c55;backdrop-filter:blur(5px)}
+html:has(#finder[open]){overflow:hidden}
+#finder form{display:flex;align-items:center;gap:5px}
+:root #find-text{flex:1;min-width:0;height:46px;border-radius:24px;font-size:16px;padding:0 15px;background:var(--paper);color:var(--ink)}
+:root #finder button{background:transparent;color:var(--key);border:none;border-radius:15px;padding:10px;min-height:44px;outline-offset:-3px}
+#find-list{overflow:auto;margin-top:10px;overscroll-behavior:contain}
+:root #find-list button{display:flex;align-items:center;text-align:left;gap:14px;width:100%;font-size:15px;color:var(--ink)}
+#find-list button span:first-of-type{flex:1}
+#find-list small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}
+#find-list svg{color:var(--key)}
+:root #find-list button:is(:hover,:focus-visible){background:var(--pick);color:var(--on-pick)}
+:root .content-shell .site-footer{background:transparent;border-color:var(--edge)}
+:root .step,:root .metrics,:root .noss,:root .review,:root .card,:root .st .s-white,:root .st .s-tile,:root .fh .board:not(:has(.fhPair)),:root .steps{background:var(--paper);backdrop-filter:none;box-shadow:var(--depth);border:1px solid var(--edge);border-radius:23px}
+:root .step{border:0;box-shadow:none;border-radius:14px;padding:13px 12px}
+.steps{padding:7px;gap:2px}
+:root .steps .step.current,:root #navigation .nav-item.active,:root #dock i:before{background:var(--pick);color:var(--on-pick);box-shadow:none}
+:root .step b,:root .med{border-radius:50%;font-size:14px}
+:root .step.current b,:root .step.finished b{background:#06796c;color:white}
+:root .step strong{font-size:15px;font-weight:650}
+:root .step small{font-size:13px;line-height:1.45}
+:root .step i{font-style:normal;font-size:23px;color:var(--muted)}
+:root .metrics button{padding:16px 2px;border-color:var(--edge)}
+:root .measure strong{font-size:19px;letter-spacing:-.35px}
+:root .pathhead h2,:root .fh h3,:root .st h3,:root .card h3{letter-spacing:-.45px}
+:root .page-heading h2,:root .welcome h1,:root .st>h2{font-size:clamp(26px,2.5vw,36px);line-height:1.16;letter-spacing:-.04em;font-weight:740}
+:root .welcome{margin-bottom:20px}
+:root .focusbox{border-radius:29px;background:radial-gradient(ellipse at 89% 125%,#17b8a1,transparent 56%),linear-gradient(123deg,#102954,#124367 66%,#006b7b);box-shadow:0 10px 30px #00214618}
+.focusbox:before{opacity:.4}
+:root .lesson{width:72%;padding:clamp(23px,3vw,39px)}
+:root .lesson h2{font-size:clamp(27px,3vw,42px);line-height:1.13;letter-spacing:-.04em}
+:root .lesson p{font-size:16px;line-height:1.5;max-width:560px}
+:root .lesson button{border-radius:40px;min-height:46px;padding:10px 20px;box-shadow:inset 0 1px 2px #fff9,0 4px 16px #01223122}
+.study-dial{position:absolute;right:6%;width:21%;max-width:190px;aspect-ratio:1;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.study-dial svg{position:absolute;inset:0;width:100%;transform:rotate(-90deg)}
+.study-dial strong{font-size:clamp(32px,3.4vw,50px);font-weight:650;letter-spacing:-.04em}
+.study-dial small{font-size:.5em;font-weight:450;color:#b9e5ed}
+.study-dial span{font-size:14px;color:#dcfaf5;margin-top:4px}
+:root .welcome button,:root button.primary,:root #app .row button,:root .st .s-line button,:root .fh .choices button,:root .st .s-white>button:not(.s-opt){border-radius:40px;min-height:44px}
+:root button.primary{background:#08766a;color:white;border-color:transparent;padding:10px 18px}
+:root .progress{background:var(--group)}
+:root .progress div{background:linear-gradient(90deg,#0a927e,#33c9ad)}
+:root .st .s-three,:root .st .s-missions,:root .fh .board:has(.fhPair) .choices{display:flex;align-items:stretch;gap:3px;padding:4px;border-radius:21px;background:var(--group)}
+:root .st .s-three button,:root .st .s-missions button,:root .fh .board:has(.fhPair) .choices button{flex:1;min-width:0;min-height:44px;background:transparent;color:var(--ink);border:none;border-radius:17px;padding:7px 4px}
+:root .st .s-three button[aria-pressed=true],:root .st .s-missions button[aria-pressed=true],:root .fh .board:has(.fhPair) .choices button[aria-pressed=true]{background:var(--lift);color:var(--key);box-shadow:0 2px 6px #0002}
+:root .fh .board:has(.fhPair) .choices span{display:none}
+:root .st .s-tile{padding:19px;min-height:84px}
+:root .st .s-tile svg{border-radius:18px}
+:root .st .s-tile span{line-height:1.5}
+:root .st .s-dark,:root .st button.s-card,:root .st .s-stats,:root .fh .fhDiploma,:root .lab-diagram,:root .fh .decoder{border-radius:22px}
+:root .fh .units button,:root .lab-choices button,:root .st .s-opt{border-radius:17px;min-height:48px}
+:root #app :is(select,input:not([type=checkbox])){min-height:46px;border-radius:16px;font-size:16px}
+:root .module input[type=checkbox]{width:22px;height:22px;accent-color:#078574;flex:none}
+:root .module:has(input){min-height:52px;align-items:center;cursor:pointer}
+:root #app summary{line-height:1.45;padding-block:8px}
+:root .fh details,:root .st details{padding-block:4px}
+:root .st .s-cue,:root .notice,:root .lab-feedback{border-radius:16px}
+:root .st .s-dots button{border-radius:16px}
+:root .s-opt b{border-radius:50%;min-width:32px;text-align:center}
+:root .viva-card{max-width:none}
+:root .viva-card h2{max-width:38ch;letter-spacing:-.025em}
+:root .review{padding:22px}
+:root .review>strong{color:var(--key)}
+@media(min-width:960px){
+ :root{--sidebar:244px;--header-h:72px}
+ :root .site-header .wrap{height:71px}
+ :root .workspace{padding:0 16px 0 18px}
+ :root .workspace>#navigation{top:calc(var(--header-h) + 16px);margin:16px 0;max-height:calc(100dvh - var(--header-h) - 32px);border-radius:26px;scrollbar-width:thin}
+ :root .sidebar-inner{padding:18px 10px 6px}
+ :root .nav-item{border-radius:15px;min-height:44px;font-size:14px;font-weight:550;gap:12px}
+ :root .nav-label{font-weight:650;letter-spacing:1.2px;font-size:10px}
+ :root .nav-item svg{width:19px;height:19px}
+ :root .nav-group{margin-bottom:15px}
+ :root .context-bar{max-width:1200px;width:100%;margin-inline:auto;padding-top:23px}
+ :root .content-shell main.wrap{padding-top:24px!important}
+ :root.compact{--sidebar:70px}
+ .compact .workspace #navigation :is(.nav-label,.nav-item span,.sidebar-bottom){display:none}
+ .compact #navigation .nav-item{justify-content:center;padding:0}
+ .compact #navigation .sidebar-inner{padding:10px 9px}
+ .compact #navigation .nav-group+.nav-group{border-top:1px solid var(--edge);padding-top:9px}
+ .compact #navigation .nav-group{margin-bottom:9px}
+ :root #navigation .nav-item.active svg{color:inherit}
+ :root .fh .board:has(.fhPair){background:var(--paper);border:1px solid var(--edge);border-radius:23px}
+}
+@media(min-width:960px) and (max-width:1150px){
+ :root:not(.compact){--sidebar:212px}
+ :root .workspace{padding-inline:10px}
+ :root .content-shell main.wrap{padding-inline:20px!important}
+ :root .site-header .campus-name{display:none}
+ :root .panels{grid-template-columns:1.35fr 1fr}
+}
+@media(min-width:1440px){
+ .st .s-grid:has(.s-tile:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:959px){
+ :root .site-header #rail-switch{display:none}
+ :root .site-header .header-actions>button#find-open,:root .site-header #theme-picker summary{width:44px;height:44px;padding:0;margin:0}
+ #find-open span{display:none}
+ :root .site-header .header-actions{gap:6px}
+ :root #theme-picker .theme-panel{top:calc(var(--header-h) + 5px)}
+ :root #dock{border-radius:36px;background:rgb(var(--tint)/var(--glass-opacity));box-shadow:inset 0 1px 1px var(--sheen),0 6px 20px #00163320,0 0 1px #14284266}
+ :root #dock i:before{border-radius:28px;inset:5px 3px}
+ :root #dock [aria-current] svg{stroke-width:2.25}
+ :root #drawer{border-radius:0 28px 28px 0}
+ :root #drawer .drawer-head{background:var(--mobile-pane);border-radius:18px}
+ :root #drawer .nav-item{border-radius:16px}
+ :root body:after{background:linear-gradient(transparent,var(--base) 70%)}
+ :root .site-header .wrap{padding-right:max(15px,env(safe-area-inset-right))}
+ :root .header-actions #theme-picker .theme-panel button{width:100%}
+ :root .st .s-tile{padding:15px}
+ :root .context-bar{padding-top:14px}
+ :root .st .s-grid{gap:10px}
+ :root .st .s-three button{font-size:13px}
+}
+@media(max-width:760px){
+ :root .lesson{width:100%;padding:22px}
+ :root .lesson h2{max-width:74%;font-size:27px;line-height:1.12;min-height:60px;margin:10px 0 14px}
+ :root .lesson p{font-size:15px;margin-bottom:19px}
+ .study-dial{width:21%;max-width:96px;top:22px;right:4%;transform:none}
+ .study-dial strong{font-size:clamp(20px,5vw,26px)}
+ .study-dial span{font-size:10px;margin-top:1px}
+ :root .welcome h1{font-size:clamp(21px,5.9vw,28px)}
+ :root .welcome button{font-size:12px;padding:8px}
+ :root .focusbox{border-radius:24px}
+ :root .review{padding:17px}
+ :root .step{padding:12px 8px;gap:10px}
+ :root .step strong{font-size:15px}
+ :root .step small{font-size:13px}
+ :root .st .s-missions button{font-size:12px}
+ :root .st .s-three small{font-size:11px}
+ :root .st .s-tile strong{font-size:16px}
+ :root .fh .board:has(.fhPair) .choices{border-radius:19px}
+ :root #finder{top:max(7dvh,env(safe-area-inset-top));max-height:65dvh}
+}
+@media(max-width:365px){
+ :root .welcome{flex-wrap:wrap}
+ :root .lesson{padding:18px}
+ :root .st .s-three button{font-size:12px}
+ .study-dial span{display:none}
+ :root .st .s-missions{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(hover:hover){
+ :root .site-header .header-actions>button:hover,:root .site-header #rail-switch:hover,:root .steps button:hover,:root .st .s-tile:hover{background:var(--pick);color:var(--on-pick)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .theme-panel,#finder[open]{animation:surfaceIn .19s ease-out}
+ button:not(:disabled):active{scale:.98}
+ @keyframes surfaceIn{from{opacity:.4;translate:0 -4px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ :root{--glass-opacity:1!important}
+ :root .tint-box,:root #tint{display:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root{--glass-opacity:1!important}
+}
+/* Keep every destination visible at typical laptop heights. */
+@media(min-width:960px) and (max-height:865px){
+ :root .sidebar-inner{padding:11px 9px 6px}
+ :root .nav-item{min-height:40px;padding-block:7px}
+ :root .nav-label{padding-bottom:4px}
+ :root .nav-group{margin-bottom:9px}
+ :root .sidebar-bottom{display:none}
+}
+@media(min-width:960px) and (max-height:748px){
+ :root .nav-item{min-height:36px;padding-block:5px}
+ :root .nav-group{margin-bottom:5px}
+ :root .nav-label{padding-bottom:2px}
+}
+@media(max-width:760px){
+ :root .lesson h2{min-height:0;max-width:76%;margin-bottom:19px}
+ :root .lesson p{clear:both}
+ :root .study-dial{max-width:72px;top:14px}
+}
+@media(max-width:959px) and (orientation:landscape){
+ .content-shell{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ :root #dock{height:58px;bottom:calc(4px + env(safe-area-inset-bottom))}
+ :root #dock i:before{inset:3px 4px}
+ :root #dock button{gap:2px}
+}
+:root #theme-picker .theme-panel{background:rgb(var(--tint)/.985)}
+:root #navigation .nav-item:focus-visible{outline-offset:-3px}
+:root.compact #navigation .nav-item{min-height:44px}
+@media(pointer:coarse){
+ :root #navigation .nav-item{min-height:44px}
+}
