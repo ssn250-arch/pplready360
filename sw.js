@@ -1,4 +1,4 @@
-const CACHE='ppl-ready-v1.12';
+const CACHE='ppl-ready-v1.14';
 const FILES=['./','./index.html','./app.js','./adaptive.js','./adaptive.css','./theme.js','./theme.css','./studio.js','./studio.css','./fahami.js','./fahami.css','./path.js','./glass.css','./data.js','./revision.js','./lab-data.js','./lab.js','./lab.css','./manifest.webmanifest','./brand.css','./brand.js','./learning.css','./learning.js','./mobile.css','./assets/logo.webp','./favicon.ico','./assets/ready-16.png','./assets/ready-32.png','./assets/ready-48.png','./assets/ready-180.png','./assets/ready-192.png','./assets/ready-512.png','./assets/ready-maskable.png','./assets/pplready-110.jpg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('ppl-ready-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

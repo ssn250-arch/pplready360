@@ -5,6 +5,7 @@
  function tint(){
    const level=Number($('tint').value)
    root.style.setProperty('--glass-opacity',1-level*.0036)
+   root.style.setProperty('--dock-opacity',1-Math.sqrt(level/100)*.79)
    $('tint-value').textContent=level+'%'
    $('tint').setAttribute('aria-valuetext',level+' peratus')
  }

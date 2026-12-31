@@ -9,6 +9,72 @@
    '<button data-page="'+target+'">'+svgIcon(key)+'<span>'+label+'</span></button>'
  ).join('')+'<button id="menu-toggle" aria-controls="drawer" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>'
  const toggle=$('menu-toggle')
+ // Keep the current page intact while previewing destinations.
+ const tabs=Array.from(dock.querySelectorAll('button'))
+ let tracking,blockUntil=0
+ function preview(x){
+   const {left,width}=tracking.box
+   const slot=width/tabs.length
+   const pos=Math.max(0,Math.min(tabs.length-1,(x-left)/slot-.5))
+   tracking.index=Math.round(pos)
+   dock.style.setProperty('--slide',pos)
+   tabs.forEach((button,i)=>{
+     const near=Math.max(0,1-Math.abs(pos-i))
+     button.style.setProperty('--zoom',1+.24*near)
+     button.toggleAttribute('data-near',tracking.index===i)
+   })
+   dock.classList.add('sliding')
+ }
+ function clearSlide(){
+   if(!tracking)return
+   clearTimeout(tracking.timer)
+   tracking=null
+   dock.classList.remove('sliding')
+   dock.style.removeProperty('--slide')
+   tabs.forEach(b=>{b.removeAttribute('data-near');b.style.removeProperty('--zoom')})
+ }
+ dock.addEventListener('pointerdown',e=>{
+   const button=e.target.closest('button')
+   if(!button||!e.isPrimary||e.button!==0||tracking)return
+   blockUntil=0
+   tracking={id:e.pointerId,x:e.clientX,box:dock.getBoundingClientRect()}
+   button.setPointerCapture(e.pointerId)
+   tracking.timer=setTimeout(()=>preview(e.clientX),155)
+ })
+ function outside(e){
+   const b=tracking.box
+   return e.clientY<b.top-45||e.clientY>b.bottom+36
+ }
+ function abortSlide(){
+   if(!tracking)return
+   blockUntil=performance.now()+550
+   clearSlide()
+ }
+ dock.addEventListener('pointermove',e=>{
+   if(!tracking||e.pointerId!==tracking.id)return
+   if(outside(e))return abortSlide()
+   if(Math.abs(e.clientX-tracking.x)<5&&!dock.classList.contains('sliding'))return
+   clearTimeout(tracking.timer)
+   preview(e.clientX)
+ })
+ dock.addEventListener('pointerup',e=>{
+   if(!tracking||tracking.id!==e.pointerId)return
+   if(outside(e))return abortSlide()
+   if(!dock.classList.contains('sliding')&&Math.abs(e.clientX-tracking.x)<5)return clearSlide()
+   preview(e.clientX)
+   const target=tabs[tracking.index]
+   abortSlide()
+   if(target===toggle||!target.hasAttribute('aria-current'))target.click()
+ })
+ // A native click may still arrive at the original button after capture.
+ dock.addEventListener('click',e=>{
+   if(e.detail&&performance.now()<blockUntil){e.preventDefault();e.stopImmediatePropagation()}
+ },true)
+ for(const event of ['pointercancel','lostpointercapture'])
+   dock.addEventListener(event,e=>{if(tracking?.id===e.pointerId)abortSlide()})
+ dock.addEventListener('contextmenu',e=>e.preventDefault())
+ window.addEventListener('blur',abortSlide)
+ window.addEventListener('resize',abortSlide)
  window.syncDock=()=>{
    if(!mobile.matches)return
    const n=shortcuts.findIndex(([t])=>page===t)

@@ -1,4 +1,4 @@
-PPLReady v1.12 — ADTEC JTM Kampus Sandakan
+PPLReady v1.14 — ADTEC JTM Kampus Sandakan
 1. Extract ZIP. Open index.html for a local preview.
 2. Netlify: open app.netlify.com/drop and drag the extracted folder containing index.html.
 3. Open the assigned URL and test on desktop and mobile. No build or database required.
@@ -26,3 +26,5 @@ v1.12
 - Cari dengan ikon kanta pembesar atau Ctrl+K / Command+K. Taip kod, topik atau nama menu. Gunakan anak panah dan Enter untuk memilih.
 - Tekan ikon paparan untuk memilih Auto, Cerah atau Gelap dan melaras ketelusan navigasi. Tetapan akses peranti boleh mengehadkan ketelusan.
 - Pada skrin 960px ke atas, gunakan butang di kiri PPLReady untuk mengecilkan sidebar.
+v1.13 — Bar bawah lut sinar mengikut tetapan Ketelusan navigasi.
+v1.14 — Ketik tab atau seret kapsul dan lepaskan untuk memilih. Seret jauh ke atas untuk batal.
