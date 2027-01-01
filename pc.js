@@ -6,7 +6,7 @@ const pcLab=(()=>{
  const stations=['Rak komponen','Meja PC','Windows']
  const parts=['CPU','RAM','SSD','Cooler','PSU','ATX 24-pin','ATX12V · CPU 8-pin','Monitor & USB']
  const targets=['Socket AM5','DDR5_A','M2B_CPU · NVMe','Atas CPU','Ruang PSU','Kuasa utama','ATX12V / 12V_2X4','Panel I/O']
- const hint=['Selaraskan tanda segi tiga CPU dengan socket. Kunci tanpa memaksa.','Untuk tugasan ini, pilih DDR5_A di sebelah CPU. Jajarkan takuk dan kunci klip.','Masukkan SSD ke M2B_CPU di bawah PCIEX16 dan kunci pada standoff.','Gunakan thermal paste mengikut manual dan sambung kipas ke CPU_FAN.','Pasang PSU pada ruang bawah casing. Kabel AC masih dicabut.','Sambungkan kuasa utama motherboard ke ATX 24-pin.','Gunakan kabel EPS untuk CPU. Jangan tukar dengan PCIe GPU.','Sambung monitor ke HDMI motherboard (CPU ini ada grafik terbina), keyboard dan mouse ke USB.']
+ const hint=['Selaraskan tanda segi tiga CPU dengan socket. Kunci tanpa memaksa.','Untuk tugasan ini, pilih DDR5_A di sebelah CPU. Jajarkan takuk dan kunci klip.','Masukkan SSD ke M2B_CPU di bawah PCIEX16 dan kunci pada standoff.','Ketik lokasi 4 di atas CPU untuk pilih Tower atau AIO.','Pasang PSU pada ruang bawah casing. Kabel AC masih dicabut.','Sambungkan kuasa utama motherboard ke ATX 24-pin.','Gunakan kabel EPS untuk CPU. Jangan tukar dengan PCIe GPU.','Sambung monitor ke HDMI motherboard (CPU ini ada grafik terbina), keyboard dan mouse ke USB.']
  const spec=['AM5 · grafik terbina','16 GB DDR5','512 GB NVMe','650 W · ATX','OS x64 · lesen sah','LAN 2.1 + Word 2019 + Chrome']
  const alt=['LGA1700','8 GB DDR4','256 GB SATA','350 W · ATX','OS x86','LAN 1.0 + Word 2016']
  let d,view,chosen=-1,msg='',wrong=false
@@ -23,7 +23,7 @@ const pcLab=(()=>{
  function room(){
  const n=station()
  return `<div class="pc-room">${stations.map((t,i)=>btn('room'+i,`<i>${i===n?'＋':i<n?'✓':i+1}</i><span>${t}</span>`,i===n?'here':'')).join('')}</div>
- <div class="pc-guide"><div><small>${stage()===5?'SELESAI':'TUGAS SEKARANG'}</small><h2>${['Semak spesifikasi pesanan','Pasang PC dan uji POST','Pasang OS daripada USB','Pulihkan LAN dan uji aplikasi','Lengkapkan rekod PC-01','Rekod pemasangan PC-01'][stage()]}</h2></div>${btn('room'+n,stations[n]+' →','go')}</div><div class="quick-fit"><strong>Latihan bebas</strong>${btn('practiceESD','Klip ESD')}${[0,1,6,5].map(i=>btn('quick'+i,['CPU','RAM','','','','ATX 24-pin','ATX12V'][i])).join('')}${btn('practiceOS','Windows 10 / 11')}</div><div class="fault-box">${btn('fault','Troubleshooting · 4 kes →')}</div>${notice()}`
+ <div class="pc-guide"><div><small>${stage()===5?'SELESAI':'TUGAS SEKARANG'}</small><h2>${['Semak spesifikasi pesanan','Pasang PC dan uji POST','Pasang OS daripada USB','Pulihkan LAN dan uji aplikasi','Lengkapkan rekod PC-01','Rekod pemasangan PC-01'][stage()]}</h2></div>${btn('room'+n,stations[n]+' →','go')}</div><div class="quick-fit"><strong>Latihan bebas</strong>${btn('practiceESD','Klip ESD')}${[0,1,6,5].map(i=>btn('quick'+i,['CPU','RAM','','','','ATX 24-pin','ATX12V'][i])).join('')}${btn('coolLab','Tower / AIO')}${btn('practiceOS','Windows 10 / 11')}</div><div class="fault-box">${btn('fault','Troubleshooting · 4 kes →')}</div>${notice()}`
  }
  const faults=[
  [1,'POST terhenti · DRAM','Lampu DRAM menyala. Tiada modul memori dikesan.','RAM diperlukan semasa POST. Pasang modul serasi di DDR5_A dan pastikan klip terkunci.'],
@@ -44,13 +44,67 @@ const pcLab=(()=>{
  ${[0,1].map(k=>{const ok=k===[1,0,0,1,0,1][i];return btn(ok?'right':'wrong',(k?'B':'A')+' &nbsp; · &nbsp; '+(ok?spec[i]:alt[i]),'pick')}).join('')}${notice()}</section></div>`
  }
  let stopOrbit,solo=-1
- function viewer(cells='',power=false){
- const title=solo===-1||solo===8?'B850M FORCE WIFI6E V2':parts[solo]
+ function viewer(cells='',power=false,model=d.cooler){
+ const title=solo===-1||solo===8?'B850M FORCE WIFI6E V2':solo===3?coolName(model):parts[solo]
  return `<div class="pc-view"><div class="pc-glass"><strong>${title}</strong><small>3D · 360°</small></div>
  <div class="pc-stage"><canvas aria-label="Model 3D ${title}"></canvas>${cells}</div>
  <div class="pc-camera">${solo===-1&&!power&&fault<0?'<button data-camera="board" aria-pressed="false" title="Zum motherboard">Papan</button>'+(cells?'<button data-camera="marks" aria-pressed="false" title="Sorok atau tunjuk nombor">Label</button>':''):''}${[['left','↶','Pusing kiri'],['right','↷','Pusing kanan'],['out','−','Zum keluar'],['zoom','+','Zum masuk'],['home','◎','Pandangan asal'],['full','⛶','Skrin penuh']].map(([id,s,t])=>`<button type="button" data-camera="${id}" title="${t}" aria-label="${t}">${s}</button>`).join('')}</div>
  </div>`
  }
+ const coolName=t=>t==='aio'?'Ocypus Delta L24 ARGB V2':'Cooler Master Hyper 620S'
+ function coolLab(quick){
+ const previous=solo
+ const imgs={tower:'assets/tower.webp',aio:'assets/aio.webp'}
+ let type='',idx=0
+ function leave(){solo=previous;chosen=-1;msg='';draw()}
+ function screen(){
+ const reuse=type&&idx>0&&dlg.querySelector('.cooldeck .pc-view')
+ if(!reuse)stopOrbit?.();solo=3
+ const aio=type==='aio',p=quick?[['Thermal paste','Tapak latihan bersih dan tiada pes. Tanggalkan filem pelindung jika ada.',['Sapukan pes mengikut manual','Biarkan filem pada tapak'],0,'Filem menghalang pemindahan haba.']]:[]
+ const steps=[
+ ['Kit pemasangan','Pilih bracket untuk socket pada motherboard PC-01.',['LGA 1700','AM5'],1,'PC-01 menggunakan socket AMD AM5.'],
+ ...p,
+ aio?['Pasang radiator','Dua kipas 120 mm. Pastikan bahagian atas radiator lebih tinggi daripada pam dan hos tidak terlipat.',['Radiator di lantai casing','Radiator sisi · hos di bawah'],1,'Elakkan pam menjadi titik tertinggi dalam gelung.']:['Arah aliran udara','Intake casing di hadapan. Halakan kedua-dua kipas tower ke arah exhaust belakang.',['Hadapan → belakang','Kipas saling berhadapan'],0,'Kedua-dua kipas perlu menggerakkan udara searah.'],
+ [aio?'Pasang pump block':'Pasang heatsink','Jajarkan tapak dengan CPU. Pastikan ruang RAM mencukupi.',['Ketatkan satu sisi dahulu','Ketatkan berselang-seli'],1,'Pastikan tekanan sekata dan ikut had pengeluar.'],
+ ['Kipas · PWM 4-pin',aio?'Sambungkan pasangan kipas radiator melalui splitter yang sesuai.':'Sambungkan kedua-dua kipas tower melalui splitter yang sesuai.',['ARGB_V2','CPU_FAN'],1,'CPU_FAN membekalkan kuasa dan mengawal kelajuan kipas.'],
+ ...(aio?[['Pam · DC 12 V','Plug pam mempunyai 3 pin bersebelahan. Ikut alur panduan pada header pam 4-pin.',['FAN2_PUMP','ARGB_V2 · 5 V'],0,'Kabel pam dan kabel lampu berbeza walaupun kedua-duanya mempunyai tiga pin.']]:[]),
+ ['Lampu · ARGB 5 V','Cari plug tiga pin dengan satu ruang kosong. Padankan anak panah dengan pin 5 V.',['RGB · 12 V','ARGB_V2 · 5 V'],1,'Jangan sambung ARGB 5 V ke RGB 12 V. LED boleh rosak.']]
+ const end=idx===steps.length
+ const bar=simHeader(type?'<button id="cback">‹ Pilihan cooler</button>':'')
+ if(!type){
+ dlg.innerHTML='<div class="pc-shell">'+bar+'<section class="coolpick"><small>AM5 &nbsp; / &nbsp; '+(quick?'LATIHAN BEBAS':'PC-01')+'</small><h2>Pilih sistem penyejukan</h2><div>'+['tower','aio'].map(t=>`<button data-cool="${t}"><img src="${imgs[t]}" alt="${coolName(t)}"><small>${t==='tower'?'DUAL TOWER':'AIO · 240 MM'}</small><strong>${coolName(t)}</strong><span>${t==='tower'?'6 heat pipe · 2 × 120 mm':'Radiator · Pam · 2 × 120 mm'}</span><b>Pilih ${t==='tower'?'Dual Tower':'AIO'} &nbsp; →</b></button>`).join('')+'</div><button id="cback">← &nbsp; Kembali</button></section></div>'
+ dlg.querySelectorAll('[data-cool]').forEach(b=>b.onclick=()=>{type=b.dataset.cool;idx=0;screen()})
+ }else{
+ const row=steps[idx]
+ const pins=end?'':row[0].startsWith('Kipas')?'1111':row[0].startsWith('Pam')?'111':row[0].startsWith('Lampu')?'1101':''
+ const visual=pins?'<div class="plugface" aria-label="Susunan lubang plug">'+[...pins].map(v=>v==='1'?'<i></i>':'<b></b>').join('')+'</div>':''
+ const layout='<div class="pc-shell">'+bar+'<div class="pc-build cooldeck"><div>'+viewer('',false,type)+'<div class="cam-note">Seret untuk pusing · '+(end?'Pratonton ARGB':'Pratonton pemasangan · AC dicabut')+'</div></div><section><small>'+(end?'✓ SAMBUNGAN LENGKAP':'LANGKAH '+(idx+1)+' / '+steps.length)+'</small>'+
+ (end?`<h2>${aio?'AIO 240 mm':'Dual tower'}</h2><div class="coolpass">✓ &nbsp; CPU_FAN · 2 × PWM${aio?'<br>✓ &nbsp; FAN2_PUMP · DC 12 V':''}<br>✓ &nbsp; ARGB_V2 · 5 V</div><p>Pastikan kabel bebas daripada bilah kipas.${aio?' Periksa hos dan kebocoran.':''}</p><button id="cfinish" class="go">${quick?'Kembali ke makmal':'Simpan pemasangan'}</button>`:`<h2>${row[0]}</h2><p>${row[1]}</p>${visual}<div class="coolopts">${row[2].map((v,i)=>'<button data-answer="'+i+'">'+v+'</button>').join('')}</div><div id="cerror" role="status"></div>`)+'</section></div></div>'
+ if(reuse&&!end){
+ const tmp=document.createElement('div');tmp.innerHTML=layout
+ dlg.querySelector('.cooldeck section').replaceWith(tmp.querySelector('section'))
+ }else{
+ if(reuse)stopOrbit?.()
+ dlg.innerHTML=layout
+ stopOrbit=pcOrbit(dlg.querySelector('.pc-view'),{placed:[3],cooler:type,fan:end,rgb:end},3,end)
+ }
+ if(end)dlg.querySelector('#cfinish').onclick=()=>{
+ if(quick)return leave()
+ d.cooler=type;d.fan=d.rgb=true;d.pump=aio
+ if(!d.placed.includes(3))d.placed.push(3)
+ solo=-1;update(coolName(type)+' dipasang.')
+ }
+ else dlg.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+ if(+b.dataset.answer!==row[3]){dlg.querySelector('#cerror').textContent=row[4];return}
+ idx++;screen()
+ })
+ }
+ dlg.querySelector('#cback').onclick=()=>{if(type){type='';idx=0;screen()}else leave()}
+ dlg.scrollTop=0
+ }
+ screen()
+ }
+
  function pending(){
  if(d.placed.includes(0)&&!d.locked)return 'lock'
  if(d.placed.includes(1)&&!d.clip)return 'clip'
@@ -91,7 +145,7 @@ const pcLab=(()=>{
  `<h2>Pasang komponen · ${d.placed.length}/8</h2>
  <div class="pc-help">${step?promptStep(step):chosen<0?'Pilih komponen dan ketik lokasi pemasangan pada model.':hint[chosen]}
  ${chosen>=0&&!step?btn('where','Petunjuk lokasi',''):''}</div>
- ${notice()} <div class="pc-tray">${parts.map((t,i)=>btn('part'+i,has(i)?'✓ '+t:t,'part',`draggable="true" aria-pressed="${chosen===i}" ${has(i)?'disabled':''}`)).join('')}</div>
+ ${notice()} <div class="pc-tray">${parts.map((t,i)=>btn('part'+i,has(i)?'✓ '+(i===3&&d.cooler?(d.cooler==='aio'?'AIO 240':'Hyper 620S'):t):t,'part',`draggable="true" aria-pressed="${chosen===i}" ${has(i)?'disabled':''}`)).join('')}</div>
 ${btn('post',d.placed.length===8?'Sambung AC & tekan Power':'Semak sebelum POST','go')}`}
  </div></div>`
  }
@@ -101,7 +155,7 @@ ${btn('post',d.placed.length===8?'Sambung AC & tekan Power':'Semak sebelum POST'
  const back=()=>{view=false;msg='';draw()}
  softwareLab(dlg,w,()=>{if(!quick){d.cmd=w.osDone?4:0;state.pc01=d;save()}},back,()=>{if(quick)return back();d.cmd=10;view=true;update()},quick)
  }
-  const records=()=>[['Hardware','AM5 / DDR5 16 GB / NVMe 512 GB / 650 W','AM5 / DDR5 8 GB / SATA 256 GB / 650 W'],['OS & ujian',(d.windows?.os?'Windows '+d.windows.os+' Pro · ':'')+'x64 · POST dan boot OK','x86 · boot gagal'],['Aplikasi',d.windows?.os?'Word 2019 + Chrome · diuji':'Editor 4.0 · fail diuji','Editor 3.0 · belum diuji'],['Driver','LAN 2.1 · OK','Ethernet · driver tiada']]
+  const records=()=>[['Hardware','AM5 / DDR5 16 GB / NVMe 512 GB / 650 W'+(d.cooler?' · '+coolName(d.cooler):''),'AM5 / DDR5 8 GB / SATA 256 GB / 650 W'],['OS & ujian',(d.windows?.os?'Windows '+d.windows.os+' Pro · ':'')+'x64 · POST dan boot OK','x86 · boot gagal'],['Aplikasi',d.windows?.os?'Word 2019 + Chrome · diuji':'Editor 4.0 · fail diuji','Editor 3.0 · belum diuji'],['Driver','LAN 2.1 · OK','Ethernet · driver tiada']]
  function report(){
  return `<div class="pc-record"><small>PC-01 &nbsp; / &nbsp; ${d.done?'SIMULASI SELESAI':'C01-W05'}</small><h2>Rekod pemasangan</h2>
  ${d.done?`<p>5/5 aktiviti simulasi selesai · ${esc(d.date)}</p>${records().map(([k,t])=>`<p><small>${k}</small><br>${t}</p>`).join('')}${btn('download','Muat turun rekod (.txt)','go')}`:
@@ -111,7 +165,7 @@ ${btn('post',d.placed.length===8?'Sambung AC & tekan Power':'Semak sebelum POST'
  function draw(){
  stopOrbit?.()
  const n=stage()
- dlg.innerHTML=`<div class="pc-shell"><div class="pc-bar">${btn(view?'lobby':'close',view?'‹ Makmal':'‹ Lab')}<strong>C01 &nbsp; / &nbsp; PC Lab</strong>${btn('close','Tutup ×')}</div>
+ dlg.innerHTML=`<div class="pc-shell">${simHeader(view?btn('lobby','‹ Makmal'):'')}
  <div class="pc-steps">${names.map((t,i)=>`<span class="${i<n?'past':i===n?'pc-current':''}">${i<n?'✓':'W0'+(i+1)} <b>${t}</b></span>`).join('')}</div>
  ${fault>=0?diagnose():view?[rack,board,room,room,report,report][n]():room()}
  <div class="pc-end"><span>J619-003-3:2023 &nbsp; · &nbsp; ${n===5?'5/5':'C01-W0'+(n+1)}</span>${btn('reset','Mula semula')}</div></div>`
@@ -129,6 +183,7 @@ ${btn('post',d.placed.length===8?'Sambung AC & tekan Power':'Semak sebelum POST'
  if(i===3&&chosen===3&&(!d.locked||!d.paste))return say('Kunci CPU dan sapukan thermal paste dahulu.')
  if(chosen!==i)return say('Lokasi tak sepadan. '+hint[chosen])
  if(i>=5&&i<=6&&!d.placed.includes(4))return say('Pasang PSU dahulu.')
+ if(i===3)return coolLab(false)
  if([0,1,5,6].includes(i)){
   stopOrbit?.()
   return fitBench.open(dlg,i,()=>{
@@ -171,6 +226,7 @@ ${btn('post',d.placed.length===8?'Sambung AC & tekan Power':'Semak sebelum POST'
  }
  if(a.startsWith('quick')){stopOrbit?.();return fitBench.open(dlg,+a[5],draw,draw,true)}
  if(a==='practiceESD')return handsLab(dlg,draw,draw,false,true)
+ if(a==='coolLab')return coolLab(true)
  if(a==='practiceOS')return launchSetup(true)
  if(a==='fault'){fault=0;fixed=false;view=true;msg='';solo=-1;return draw()}
  if(a.startsWith('fix')){
@@ -192,6 +248,7 @@ ${btn('post',d.placed.length===8?'Sambung AC & tekan Power':'Semak sebelum POST'
  d[a==='align'?'aligned':a==='lock'?'locked':a]=true
  state.pc01=d;save();msg='';solo=-1;return draw()
  }
+ if(a==='part3'&&!d.locked)return say('Pasang dan kunci CPU dahulu.')
  if(a.startsWith('part')){if(pending())return say(guidance[pending()][0]);solo=-1;chosen=+a[4];msg='';return draw()}
  if(a.startsWith('slot'))return place(+a[4])
  if(a==='continue'){view=false;return update('POST berjaya. Pilih stesen Windows.')}
@@ -202,12 +259,12 @@ ${btn('post',d.placed.length===8?'Sambung AC & tekan Power':'Semak sebelum POST'
  if(!d.locked)return say('Kunci CPU dahulu.')
  solo=-1;stopOrbit?.()
  d.boot=true;state.pc01=d;save();chosen=-1
- dlg.querySelector('.pc-build').outerHTML='<div class="pc-build">'+viewer("",true)+'<div class="pc-console pc-post"><small>POWER-ON SELF-TEST &nbsp; / &nbsp; PC-01</small><h2>POST berjaya</h2>'+['CPU · AM5 + CPU_FAN','RAM · DDR5 16 GB','NVMe · 512 GB','Monitor · Keyboard · Mouse'].map((v,i)=>'<p style="animation-delay:'+i*.2+'s">✓ &nbsp; '+v+'</p>').join('')+'<p>SSD kosong. Pasang OS daripada media USB.</p>'+btn('continue','Kembali ke makmal →','go')+'</div></div>'
+ dlg.querySelector('.pc-build').outerHTML='<div class="pc-build">'+viewer("",true)+'<div class="pc-console pc-post"><small>POWER-ON SELF-TEST &nbsp; / &nbsp; PC-01</small><h2>POST berjaya</h2>'+['CPU · AM5 + CPU_FAN',...(d.cooler?[coolName(d.cooler)+(d.cooler==='aio'?' · FAN2_PUMP':'')+' · ARGB']:[]),'RAM · DDR5 16 GB','NVMe · 512 GB','Monitor · Keyboard · Mouse'].map((v,i)=>'<p style="animation-delay:'+i*.2+'s">✓ &nbsp; '+v+'</p>').join('')+'<p>SSD kosong. Pasang OS daripada media USB.</p>'+btn('continue','Kembali ke makmal →','go')+'</div></div>'
  stopOrbit=pcOrbit(dlg.querySelector('.pc-view'),d,-1,true)
  dlg.scrollTop=0;return
  }
  if(a==='download'){
- const text=['PPLReady · Rekod simulasi C01 · PC-01',d.date,...records().map(([k,t])=>k+' — '+t),...(d.windows?.tests||[]).map(t=>'Lulus · '+t),'Latihan kendiri sahaja. Tiada pengesahan kompetensi.'].join('\n')
+ const text=['PPLReady360 · Rekod simulasi C01 · PC-01',d.date,...records().map(([k,t])=>k+' — '+t),...(d.windows?.tests||[]).map(t=>'Lulus · '+t),'Latihan kendiri sahaja. Tiada pengesahan kompetensi.'].join('\n')
  const el=document.createElement('a');el.download='C01-PC01.txt';el.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));el.click();setTimeout(()=>URL.revokeObjectURL(el.href),2000)
  }
  })

@@ -15,7 +15,7 @@ function handsLab(dlg,done,exit,practice,esdOnly=false){
  let i=practice||esdOnly?0:2,latched=false,tested=false,angle=90,busy=false,drag=null,heldY=676
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
  const hand='assets/fit/hands.webp'
- dlg.innerHTML=`<div class="pc-shell"><div class="pc-bar"><button id="handBack">‹ Kembali</button><strong>C01 · ${esdOnly?"ESD":"Socket AM5"}</strong><small>PC-01</small></div>
+ dlg.innerHTML=`<div class="pc-shell">${simHeader('<button id="handBack">‹ Kembali</button>')}
  <div class="fit-layout pov"><div class="pov-mat" style="--hand:url(${hand})">
   <div class="clip-scene" hidden>
  <svg viewBox="0 0 600 550" role="img" aria-label="Bahagian belakang casis. Titik B ialah bibir logam tanpa cat yang dibonding ke stesen ESD.">

@@ -93,3 +93,24 @@
 #pcSim .fit-dimms button:after{content:attr(data-fit);position:absolute;top:55%;right:115%;padding:8px 5px;writing-mode:vertical-rl;transform:translateY(-50%);border-radius:6px;font:bold 13px Arial;color:#80ffdf;background:#051c26}
 #pcSim .fit-dimms button:last-child:after{right:auto;left:115%}
 #pcSim .fit-dimms button:hover{background:#37e3b452}
+.coolpick{padding:26px 5%;background:linear-gradient(135deg,#14283b,#081321)}
+.coolpick>div{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+#pcSim .coolpick button{display:grid;gap:7px;text-align:left;padding:0 0 18px;background:#112439;overflow:hidden;border-radius:18px}
+#pcSim .coolpick button:hover{border-color:#6effdf;background:#13343d}
+.coolpick img{display:block;width:100%;height:clamp(160px,32vh,315px);object-fit:contain;background:white;margin-bottom:12px}
+.coolpick button>:not(img){padding:0 20px}
+.coolpick strong{font-size:clamp(17px,1.7vw,22px);letter-spacing:-.5px}
+.coolpick span{color:#bfd0df}.coolpick b{color:#7ff4dc;margin-top:10px}
+.coolopts{display:grid;gap:9px}#cerror{color:#ffbd91;margin-top:12px}
+.coolpass{background:#103940;padding:16px;border-radius:14px;line-height:2;color:#93f9dc}
+#pcSim .cooldeck .pc-view{background:radial-gradient(ellipse at center,#304454,#091421 85%)}
+@media(max-width:650px){
+.coolpick{padding:16px 12px}.coolpick>div{grid-template-columns:1fr;gap:12px}
+#pcSim .coolpick button{grid-template-columns:36% 1fr;padding:0 0 10px;gap:5px}
+.coolpick button>:not(img){padding:0 8px}.coolpick img{grid-row:1/5;height:calc(100% + 10px);width:100%;margin:0}
+.coolpick small{margin-top:12px}.coolpick span{font-size:12px}.coolpick b{margin-top:2px}
+.cooldeck p{margin:5px 0 8px}.cooldeck .pc-stage{aspect-ratio:1.35}
+}
+.plugface{display:flex;gap:7px;background:linear-gradient(#414955,#121920);width:max-content;border:2px solid #697685;padding:8px 10px;border-radius:6px;margin:14px 0 20px;box-shadow:0 4px #020c16}
+.plugface>*{width:17px;height:17px;border-radius:3px}
+.plugface i{background:radial-gradient(#05090e 40%,#988b75 46%,#080d13 60%);border:1px solid #7e8c99}

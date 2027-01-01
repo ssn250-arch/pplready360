@@ -3,7 +3,7 @@ function softwareLab(dlg,w,saveStep,back,finish,quick){
  const get=q=>dlg.querySelector(q),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  w.tests??=[]
  function shell(content,step,total,phase,tip){
- dlg.innerHTML=`<div class="pc-shell wl"><div class="pc-bar"><button id="wback">‹ Makmal</button><strong>PC-01 · ${quick?'Latihan bebas':'C01'}</strong><button data-pc="close">Tutup ×</button></div>
+ dlg.innerHTML=`<div class="pc-shell wl">${simHeader('<button id="wback">‹ Makmal</button>')}
  <div class="wgrid"><div class="wscreen win${w.os||11}">${content}</div>
  <aside><small>${step?'LANGKAH '+step+' / '+total:'C01 · W03 – W04'}</small><progress value="${step}" max="${total}"></progress><h2>${phase}</h2><div>${tip}</div><div role="status" id="werror"></div>
  ${w.os?`<div class="wstats">Windows ${w.os} Pro · x64　${w.tests.length} / 7 ujian lulus</div>`:''}

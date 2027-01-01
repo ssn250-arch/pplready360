@@ -195,14 +195,76 @@ function pcModel(d,solo,spin,power=false){
  if(d.screw&&solo===-1)screw(-118,-19,6,3)
  for(let j=0;j<14;j++)if(j!==10)box(-40,-28+j*1.4,6,4,1,.2,gold)
  }
- shift=[23.5,-18]
+ shift=[0,0]
  if(show(3)){
- box(-58,-97,14,48,48,6,0xc27e4f)
- for(let j=0;j<21;j++)box(-58,-97,20+j*1.6,76,76,.85,0xb7bcbf)
- box(-58,-97,54,80,80,4,ink)
- fan(-58,-97,58,36,spin)
- if(d.fan&&solo===-1)for(let j=0;j<3;j++)wire([[-91+j*2,-123,56],[-98,-144,48],[-40,-172,35],[-17+j*2,-165,9]],.93,j===2?0x696c76:ink)
- if(d.fan&&solo===-1)box(-15,-165,3,12,6,8,black)
+ const liquid=d.cooler==='aio'
+ const rainbow=(a,b=1)=>{
+ const v=i=>Math.min(255,Math.round(b*(146+108*Math.cos(a+i*tau/3))))
+ return v(0)<<16|v(1)<<8|v(2)
+ }
+ function band(x,y,z,r,w){
+ for(let i=0;i<72;i++){
+ const p=(j,t)=>[x+Math.cos(j*tau/72)*t,y+Math.sin(j*tau/72)*t,z]
+ face(power?rainbow(i*tau/72+spin*.15):0xa6afbc,p(i,r),p(i+1,r),p(i+1,r-w),p(i,r-w))
+ }}
+ function rotor(x,y,z,r,side=false){
+ const n=faces.length
+ box(0,0,-16,2.1*r,2.1*r,17,0x181a20)
+ for(let a of [-1,1])for(let b of [-1,1])screw(a*r*.92,b*r*.92,1,2.2)
+ disc(0,0,1,r,1,0x0b0d11,48)
+ band(0,0,2.1,r,.8)
+ for(let i=0;i<9;i++)for(let j=0;j<10;j++){
+ const u=j/10,v=(j+1)/10,a=spin+i*tau/9
+ const p=(t,k)=>{const ang=a+.62*t*t+k*(.64-.16*t),rad=r*(.22+.74*t);return [Math.cos(ang)*rad,Math.sin(ang)*rad,3+t+k*2.1]}
+ face(power?rainbow(a+.61*u+1.2,.84+.18*u):0xc5cdd4,p(u,0),p(v,0),p(v,1),p(u,1))
+ }
+ disc(0,0,3,r*.27,4,0x242631,32)
+ band(0,0,7.1,r*.23,1.3)
+ disc(0,0,7.2,r*.14,.5,0x141921)
+ for(let i=n;i<faces.length;i++)faces[i][1]=faces[i][1].map(([a,b,c])=>side?[x+c,y+b,z-a]:[x+a,y+b,z+c])
+ }
+ const x=-34.5,y=-115
+ box(x,y,14,43,43,5,0xc79758)
+ if(liquid){
+ box(128,-57,-10,94,238,20,0x191e26)
+ for(let i=0;i<42;i++)box(85+i*2.1,-57,10,1,221,1,0x626876)
+ for(const yy of [-110,-4])rotor(128,yy,28,44)
+ for(const yy of [-168,53])box(128,yy,11,93,14,16,0x232631)
+ disc(x,y,19,32,34,0x202328,48)
+ disc(x,y,53,32,3,0x474953,48)
+ disc(x,y,56,31,2,0x0c1020,48)
+ for(let i=0;i<9;i++)band(x,y,58.3+i*.035,30-i*2.3,2.5)
+ disc(x,y,59,9.5,1,0x222533,32);band(x,y,60.2,7.4,1.3)
+ for(let j=0;j<2;j++){
+ const dx=j*15,yy=y+10-j*16
+ wire([[x+25,yy,38],[24,yy,56],[10+dx,48-j*22,117],[128+dx,107-j*22,95],[121+dx,53,20]],4.6,0x30343e)
+ disc(121+dx,53,25,6,8,0x494c55)
+ box(x+32,yy,31,13,12,15,0x282b35)
+ }
+ }else{
+ box(x,y,19,46,45,13,0x989da4)
+ for(let j=0;j<6;j++){
+ const yy=y-37+j*14.8
+ wire([[-85,yy,65],[-85,yy,24],[-54,yy,20],[-33,yy,20],[-13,yy,20],[-20,yy,70]],2.7,0xc2c6cc)
+ }
+ for(const cx of [-85,-20]){
+ for(let i=0;i<34;i++)box(cx,y,48+i*3,38,111,1.4,i%2?0xbfc6cf:0xacb1bd)
+ box(cx,y,150,38,111,2,metal)
+ for(let j=0;j<6;j++){
+ const xx=cx+(j%2?6:-6),yy=y-37+j*14.8
+ disc(xx,yy,152,3.2,3.1,0xb1b3b7,10);disc(xx,yy,155.1,2.4,.5,0xe1e5e9,10)
+ }
+ for(let j of [-16,16])box(cx+j,y,152,1,103,.5,0x808893)
+ }
+ rotor(-49,y,100,50,true);rotor(16,y,100,50,true)
+ }
+ if(d.fan&&solo===-1){
+ const lead=liquid?[87,-145,38]:[12,-159,93]
+ wire([lead,[32,-170,59],[11,-192,19],[10,-183,7]],1.6,0x252834)
+ box(10,-183,3,12,6,8,black)
+ if(liquid)wire([[x+13,y+20,29],[15,-43,68],[79,-26,31],[70,-54,7]],1.7,0x363c49)
+ if(d.rgb)wire([lead,[56,-190,52],[61,-165,27],[71,-156,7]],1.3,0x4e515d)
+ }
  }
  shift=[0,0]
  if(show(4)){
@@ -237,10 +299,10 @@ function pcOrbit(host,d,solo=-1,power=false,focus=null){
  const c=host.querySelector('canvas'),ctx=c.getContext('2d')
  const pts=[[-34.5,-115,15],[20,-116,23],[-62,-10,12],[-34.5,-115,62],[-79,157,86],[72,-107,19],[-116,-183,17],[-159,-90,27]]
   const target=({lock:0,clip:1,screw:2,fan:3})[focus]??focus
- const close=target!==null&&target>=0&&target<=3
- const start=solo===1?-1.16:solo===8?0:close?-.04:-.13
+ const close=solo===-1&&target!==null&&target>=0&&target<=3
+ const start=solo===3?(d.cooler==='aio'?-.35:-1.08):solo===1?-1.16:solo===8?0:close?-.04:-.13
  let detail=close,pcb=false
- let yaw=start,pitch=solo===8?0:.085,zoom=1,spin=0,faces=pcModel(d,solo,0,power)
+ let yaw=start,pitch=solo===3?.26:solo===8?0:.085,zoom=1,spin=0,faces=pcModel(d,solo,0,power)
  const flat=faces.flatMap(f=>f[1])
  const bounds=[0,1,2].map(i=>{const v=flat.map(p=>p[i]);return [v.reduce((a,b)=>Math.min(a,b),Infinity),v.reduce((a,b)=>Math.max(a,b),-Infinity)]})
  const center=bounds.map(([a,b])=>(a+b)/2),extent=Math.max(...bounds.map(([a,b])=>b-a))
@@ -248,7 +310,7 @@ function pcOrbit(host,d,solo=-1,power=false,focus=null){
  function paint(){
  const w=c.width,h=c.height
  if(!w||!h||!frame||!c.isConnected)return
- const k=Math.min(w,h)*.94*zoom/(pcb?273:detail?[145,213,181,215][target]:extent),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
+ const k=Math.min(w,h)*(solo===3&&d.cooler!=="aio"?0.78:0.94)*zoom/(pcb?273:detail?[145,213,181,215][target]:extent),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
  function project([X,Y,Z]){
  const origin=pcb?[-42,-69,0]:detail?pts[target]:center,x=X-origin[0],y=Y-origin[1],z=Z-origin[2],s=z*cy-x*sy
  return [w/2+k*(x*cy+z*sy),h/2+k*(y*cp+s*sp),s*cp-y*sp]
@@ -336,7 +398,7 @@ function pcOrbit(host,d,solo=-1,power=false,focus=null){
  switch(b.dataset.camera){
  case 'marks':host.classList.toggle('nomarks');b.setAttribute('aria-pressed',String(host.classList.contains('nomarks')));return
  case 'board':pcb=!pcb;detail=false;yaw=pcb?0:start;pitch=pcb?0:.085;zoom=1;b.setAttribute('aria-pressed',String(pcb));break
- case 'home':pcb=false;host.querySelector('[data-camera=board]')?.setAttribute('aria-pressed','false');detail=false;yaw=start;pitch=solo===8?0:.085;zoom=1;break
+ case 'home':pcb=false;host.querySelector('[data-camera=board]')?.setAttribute('aria-pressed','false');detail=false;yaw=start;pitch=solo===3?.26:solo===8?0:.085;zoom=1;break
  case 'left':yaw-=.38;break
  case 'right':yaw+=.38;break
  case 'zoom':scale(1.2);break

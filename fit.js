@@ -58,7 +58,7 @@ const fitBench=(()=>{
     ${cable&&!phase?'<span class="fit-chip">AC dicabut</span>':''}
     ${cable&&phase===1?'<span class="fit-chip">Semak garisan pemisah</span>':''}
     </div>`
-   dlg.innerHTML=`<div class="pc-shell fit-shell"><div class="pc-bar">${button('exit','‹ Kembali')}<strong>C01 · W02</strong>${button('exit','Batal')}</div>
+   dlg.innerHTML=`<div class="pc-shell fit-shell">${simHeader(button('exit','‹ Kembali'))}
     <div class="fit-steps">${tabs}</div><div class="fit-layout">${field}
     <section><small>${titleText} &nbsp; / &nbsp; ${end?'SELESAI':(phase+1)+' DARI '+steps.length}</small>
     <h2>${title}</h2><p>${text}</p><div class="fit-actions2">${actions}</div>

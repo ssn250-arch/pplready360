@@ -1,4 +1,4 @@
-PPLReady v1.21 — ADTEC JTM Kampus Sandakan
+PPLReady360 v1.23 — ADTEC JTM Kampus Sandakan
 C01 · First-person AM5 + Windows 10/11 Pro + Office 2019 + Chrome. Training only. No real credentials, installation, network access or disk writes in simulated setup. Quick practice resets on exit. Full lab checkpoints persist in this browser.
 1. Extract ZIP. Open index.html for a local preview.
 2. Netlify: open app.netlify.com/drop and drag the extracted folder containing index.html.
@@ -48,3 +48,14 @@ Rujukan produk https://www.gigabyte.com/my/Motherboard/B850M-FORCE-WIFI6E-V2
 Gambar motherboard © GIGABYTE, tekstur paparan pendidikan PC-01
 https://www.gigabyte.com/FileUpload/Global/KeyFeature/4173/innergigabyte/images/product/diagram.png
 Manual https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e-v2_1202_e.pdf
+
+v1.22 · CPU Cooling
+Latihan bebas → Tower / AIO. Dalam PC-01, kunci CPU, pilih Cooler, sapukan pes latihan dan pilih lokasi 4. Pilih cooler sebelum menjawab soalan mounting, kipas, pam dan ARGB.
+Pratonton ARGB ialah simulasi. Model 3D dibina untuk latihan, dengan ruang casing, hos, splitter dan mounting yang disederhanakan. Semak manual pengeluar untuk perkakasan sebenar.
+Cooler Master Hyper 620S RR-D6NA-17PA-R1
+https://sfcc.coolermaster.com/en-global/products/hyper-620s.html
+Ocypus Delta L24 ARGB V2 Black
+https://www.allithypermarket.com.my/products/ocypus-delta-l24-l36-argb-v2-240mm-argb-aio-liquid-cooler-black-white
+Rujukan imej produk untuk pemilihan model
+Image URL: https://www.jib.co.th/img_master/product/original/2023060215342760051_2.jpg
+Image URL: https://cdn.hstatic.net/products/200000921511/bpstore-tan-nhiet-nuoc-aio-ocypus-delta-l24-argb-v2__1__1cff7ebe329b4ae2a7d0614b8d0157cb.png
