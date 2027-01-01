@@ -54,6 +54,7 @@ function catalog(lab){
  return `<div class="st">${heading(lab?'Interactive Lab':'Ulang kaji',lab?'Pilih misi dan cuba sampai berjaya. Setiap misi baharu yang selesai memberi 10 XP.':'Pilih modul untuk teroka peta konsep, praktis dan jawab soalan viva.')}
  <div class="s-stats"><div><b>${lab?'Misi selesai':'Kemajuan latihan'}</b><div>${labDone().length} / 64 misi · ${labDone().length*10} XP</div></div>${bar(labDone().length,64)}</div>
  <div class="s-three">${['1','2','3'].map(s=>`<button data-${lab?'labsem':'sem'}="${s}" aria-pressed="${s===sem}">Semester ${s}<small>${MODS.filter(m=>m[2]==s).length*(lab?4:1)} ${lab?'misi':'modul'}</small></button>`).join('')}</div>
+ ${lab&&sem==="1"?pcLab.card():""}
  <div class="s-grid">${MODS.filter(m=>m[2]==sem).map(([c,n,,,,,,desc])=>`<button class="s-tile" data-${lab?'labopen':'rev'}="${c}" ${lab?'data-labstart="'+Math.max(0,LAB_DATA[c].findIndex((_,i)=>!labDone().includes(c+':'+i)))+'"':''}>${icon(c)}<span><small>${c} · ${count(c)}/4 misi</small><strong>${n}</strong><span>${esc(desc)}</span></span><b>›</b></button>`).join('')}</div></div>`
 }
 let focus=0,recall=null
@@ -71,7 +72,7 @@ function review(){
  if(!revCode)return catalog(false)
  const m=MODS.find(x=>x[0]===revCode),c=m[0],r=REVISION[c]
  return `<div class="st"><div class="s-line"><button data-act="revback">← Semester ${m[2]}</button>${status(m)}</div>
- <h2>${c} · ${m[1]}</h2><details class="s-meta"><summary>CU · ${m[4]}</summary>${m[5]} · ${esc(m[7])}</details>
+ <h2>${c} · ${m[1]}</h2><details class="s-meta"><summary>CU · ${m[4]}</summary>${workLinks(m[0])}<small>Cadangan belajar. Semak JPW kohort.</small></details>
  <div id="s-board">${board(c)}</div>
  <div class="s-cue">${svg('pulse')}<span><b>Ingat cepat</b> · ${esc(r.cue)}</span></div>
  <div class="s-line"><h3>Praktis ikut topik</h3><small>4 misi</small></div>
@@ -94,7 +95,7 @@ function flash(){
  <div class="s-white"><b>${state.known.length} / 16 kod diingati</b>${bar(state.known.length,16)}<small>Pilih nombor kad · hijau menandakan kod yang sudah diingati.</small>
  <div class="s-dots">${list.map((x,i)=>`<button data-study="jump" data-n="${i}" aria-label="Kad ${i+1}" aria-current="${m===x}" aria-pressed="${state.known.includes(x[0])}">${i+1}</button>`).join('')}</div></div></div>`
 }
-const categories=[['mix','Campuran','Semua kategori','grid'],['mod','Kod Modul','Padankan kod dan nama','chip'],['cu','NOSS & CU','Kenal unit kompetensi','list'],['fact','Persijilan','Sijil dan istilah penting','shield'],['tech','Teknikal','Situasi dan konsep amali','tool']]
+const categories=[['mix','Campuran','Semua kategori','grid'],['mod','Kod Modul','Padankan kod dan nama','chip'],['cu','NOSS & CU','Kenal CU dan aktiviti kerja','list'],['fact','Persijilan','Sijil dan istilah penting','shield'],['tech','Teknikal','Situasi dan konsep amali','tool']]
 function quizView(){
  let h=`<div class="st">${heading('Kuiz',quiz?categories.find(x=>x[0]===quiz.type)?.[1]||quiz.type:'Pilih kategori untuk 10 soalan atau fokus pada satu modul.') }`
  if(!quiz)return h+`<div class="s-grid">${categories.map(([id,n,d,k])=>`<button class="s-tile" data-quiz="${id}">${svg(k)}<span><strong>${n}</strong>${d}</span>›</button>`).join('')}</div>

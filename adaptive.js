@@ -37,7 +37,7 @@
  let results=[]
  function showResults(){
    const q=input.value.trim().toLowerCase().split(/\s+/)
-   results=[...links,...modules].filter(r=>q.every(x=>r.terms.toLowerCase().includes(x)))
+   results=[...links,...modules,...(q[0]?workSearch:[])].filter(r=>q.every(x=>r.terms.toLowerCase().includes(x)))
    list.innerHTML=results.map((r,i)=>'<button data-result="'+i+'">'+svgIcon(r.k)+'<span>'+esc(r.name)+'<small>'+esc(r.group)+'</small></span><span aria-hidden="true">›</span></button>').join('')||'<p role="status">Tiada padanan. Cuba kod seperti IKR3013 atau topik seperti DNS.</p>'
    list.scrollTop=0
  }
@@ -64,6 +64,7 @@
    if(e.target===finder&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))finder.close()
  })
  document.addEventListener('keydown',e=>{
+   if(document.querySelector('#pcSim[open]'))return
    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find()}
    if(!finder.open||e.isComposing)return
    if(e.target===input&&e.key==='Enter'){e.preventDefault();pick(0)}

@@ -26,21 +26,37 @@ const fahami = (() => {
       <div class="choices">${roles.map((r,i)=>pick('role',i,r[0],!i)).join('<span aria-hidden="true">→</span>')}</div>
       <div class="answer" id="role" aria-live="polite">${role(0)}</div></div>`
   }
-  const noss=[['J','Sektor · Information and Communication'],['619','Other Telecommunications Activities'],['003','Nombor pengenalan standard'],['3','Tahap 3'],['2023','Tahun standard']]
+  const noss=[['J','Sektor · Information and Communication'],['619','Other Telecommunications Activities'],['003','Kod bidang dalam J619-003-3:2023'],['3','Tahap 3'],['2023','Tahun standard']]
   function decode(parts,n=false){
     return `<div class="decoder"><div class="segments">${parts.map(([k,v],i)=>(n?['','','–','–',':'][i]:'')+pick('decode',i,k,i===(n?1:3))).join('')}</div><div class="meaning" aria-live="polite">${parts[n?1:3][1]}</div></div>`
   }
   function cu(i){
-    const [id,name,label,summary,work]=CUS[i]
-    return `<div class="appear"><div class="cuTitle">${icon(i)}<div><small>${id} · ${label}</small><h3>${name}</h3></div></div>
-      <ol class="tasks">${work.map(w=>`<li>${w}</li>`).join('')}</ol>
-      <details><summary>Modul berkaitan</summary>${MODS.filter(m=>m[4].includes(id)).map(m=>`<p><b>${m[0]}</b> · ${m[1]} ${status(m)} <small>${m[5]}</small></p>`).join('')}<small>Padanan topik ialah cadangan belajar. Semak WIM untuk pengesahan.</small></details></div>`
+    const [id,name,label]=CUS[i]
+    return `<section class="appear">
+    <div class="cuTitle">${icon(i)}<div><small>${id} · ${label}</small><h3>${name}</h3></div></div>
+    <div class="wa-head"><span>Aktiviti kerja</span><span>% dalam ${id}</span></div>
+    ${workItems.filter(x=>x.cu===i).map(x=>`<details class="wa" id="${x.code}">
+    <summary><span><small>${x.code}</small>${x.title}</span><strong>${x.w}%</strong></summary>
+    <div class="wa-body"><small>LATIHAN SITUASI</small><h3>${x.q}</h3>
+    <details><summary>Semak jawapan</summary><p>${x.a}</p><b>Contoh bukti amali</b><p>${x.b}.</p></details>
+    <div class="wa-ref">CP ms. ${x.cp} · Langkah ${x.steps}<br>CoCU bermula pada ms. ${x.cc}</div>
+    ${x.mods.length?`<div class="wa-links">${x.mods.map(m=>`<button data-module-link="${m}">${m} ↗</button>`).join('')}</div><small>Topik berkaitan sahaja · semak JPW kohort</small>`:'<small>Modul IKR untuk NAS perlu disahkan dengan pengajar.</small>'}</div></details>`).join('')}</section>`
   }
   function standard(){
-    return `<div class="board"><h3>Perkhidmatan Rangkaian Komputer</h3>${decode(noss,true)}
-    <details><summary>Apa yang ada dalam NOSS?</summary><p>National Occupational Skills Standard menetapkan kemahiran yang diperlukan untuk sesuatu pekerjaan.</p><p>Profil pekerjaan · CPC · CP · CoCU · aktiviti kerja · pengetahuan · kemahiran · sikap dan keselamatan · kriteria penilaian · TEM</p></details>
-    <h3>6 unit kompetensi (CU)</h3><div class="units">${['Komputer','Kabel','Peralatan','Konfigurasi','Servis','Keselamatan'].map((v,i)=>pick('cu',i,icon(i)+CUS[i][0]+'<small>'+v+'</small>',!i)).join('')}</div>
-    <div id="cu" aria-live="polite">${cu(0)}</div></div>`
+    return `<div class="board atlas">
+     <div class="wa-top"><b>J619-003-3:2023</b><span>6 CU · 31 aktiviti</span></div>
+     <div class="atlas-grid"><div>
+     <h3>Keutamaan latihan</h3>
+     <div class="unit-list">${['Komputer','Kabel','Peralatan','Konfigurasi','Servis','Keselamatan'].map((label,i)=>pick('cu',i,
+     `${icon(i)}<span><small>C0${i+1}</small> ${label}<i><em style="width:${priority[i]}%"></em></i></span><strong>${priority[i]}%</strong>`,i===selectedCU)).join('')}</div>
+     <p class="wa-note">Pemberat CU ialah bahagian daripada keseluruhan latihan. Pemberat aktiviti dikira dalam CU masing-masing.</p>
+     </div><div id="cu" aria-live="polite">${cu(selectedCU)}</div></div>
+     <details class="wa-source"><summary>Rujukan NOSS dan maksud kod</summary>
+     <p>Perkhidmatan Rangkaian Komputer · Tahap 3</p>${decode(noss,true)}
+     <p>National Occupational Skills Standard (NOSS) menetapkan kompetensi pekerjaan. C01-W02 merujuk aktiviti kerja kedua dalam unit pertama.</p>
+     <p>Rujuk halaman bercetak bagi carta kompetensi (CPC) ms. 16–19, profil kompetensi (CP) ms. 20–43 dan kurikulum (CoCU) ms. 45–127. Pemberat latihan di ms. 133–135 tidak menentukan markah peperiksaan.</p>
+     <p>Soalan dan bukti ialah contoh latihan kendiri. Rujuk kriteria penuh dalam NOSS dan sahkan pemetaan modul dengan pengajar.</p></details>
+    </div>`
   }
   const parts=code=>[['I','Kluster ICT'],['KR','Bidang'],[code[3],'Tahap '+code[3]],[code.slice(4,6),'Nombor rujukan modul · '+code.slice(4,6)],[code[6],code[6]+' kredit']]
   function codes(){
@@ -68,7 +84,7 @@ const fahami = (() => {
   function view(p){
     section=['Persijilan','NOSS & CU','Kod Modul'].indexOf(p)
     step=0
-    return heading(['Satu program, dua sijil','NOSS & CU','Kod modul JTM'][section],['Bandingkan sijil, kemudian pilih PP, PPD atau PPL.','Tekan bahagian kod atau pilih CU untuk lihat aktiviti kerja.','Tekan setiap bahagian kod untuk lihat maksudnya.'][section])+`<section class="fh">${[cert,standard,codes][section]()}<div class="board quick" id="quick">${question()}</div>${section===2?directory():section===0?`<details class="board"><summary>Rujukan pantas · 20 soalan</summary>${FACTS.slice(0,20).map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</details>`:''}</section>`
+    return heading(['Satu program, dua sijil','NOSS & CU','Kod modul JTM'][section],['Bandingkan sijil, kemudian pilih PP, PPD atau PPL.','Computer Network Services · Tahap 3','Tekan setiap bahagian kod untuk lihat maksudnya.'][section])+`<section class="fh">${[cert,standard,codes][section]()}<div class="board quick" id="quick">${question()}</div>${section===2?directory():section===0?`<details class="board"><summary>Rujukan pantas · 20 soalan</summary>${FACTS.slice(0,20).map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</details>`:''}</section>`
   }
   document.addEventListener('change',e=>{
     if(e.target.id==='example') $('exampleCode').innerHTML=decode(parts(e.target.value))
@@ -85,7 +101,7 @@ const fahami = (() => {
     }
     b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
     if(k==='role')$('role').innerHTML=role(i)
-    if(k==='cu')$('cu').innerHTML=cu(i)
+    if(k==='cu'){selectedCU=i;$('cu').innerHTML=cu(i)}
     if(k==='decode')b.closest('.decoder').querySelector('.meaning').innerHTML=`<span class="appear">${(section===1?noss:parts($('example').value))[i][1]}</span>`
     if(k==='quiz'){
       const [,opts,a,why]=sets[section][step]

@@ -1,0 +1,95 @@
+.pov-mat{aspect-ratio:1.09;position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 68% 20%,#375564,#0d242d);border:1px solid #466270}
+.pov-board{position:absolute;width:60%;aspect-ratio:1000/880;left:31%;top:8%;background-size:cover;box-shadow:0 12px 36px #0009;border:2px solid #667076;perspective:1400px}
+.pov-hand{position:absolute;pointer-events:none;filter:drop-shadow(3px 7px 4px #080a0d70);z-index:8;transition:opacity .2s}
+.pov-hand:before{content:'';display:block;position:absolute;inset:0;background-image:var(--hand);background-size:200% 100%;background-repeat:no-repeat}
+.pov-hand.point{width:52%;aspect-ratio:3/4;transform:translate(-42%,-2%)}
+.pov-hand.point:before{background-position:right}
+.pov-hand.grab{width:149%;aspect-ratio:3/4;transform:translate(-69.4%,-21.9%)}
+.checking .pov-hand.point{width:114%!important;transform:translate(-42%,1%)}
+.pov-mat.checking .pov-board{background-image:none!important;box-shadow:none;border-color:transparent}
+.pov-mat.checking :is(.pov-hook,.pov-arm,.pov-plate){display:none}
+.pov-bond,.pov-label{position:absolute;bottom:5%;left:5%;font:700 12px monospace;color:#fff;background:#06121bd9;padding:8px 11px;border:1px solid #899797;border-radius:10px}
+.pov-label{bottom:auto;top:5%;left:3%}
+.pov-bond.connected{color:#67f8d3}
+.pov-arm{position:absolute;left:70.4%;top:10%;width:1.4%;height:44%;transform-origin:top center;z-index:6;background:linear-gradient(90deg,#696663,#fff,#696a6a);cursor:pointer;box-shadow:3px 3px 3px #0008}
+.pov-arm:after{content:'';position:absolute;bottom:0;left:0;width:440%;height:3.6%;border-radius:3px;background:linear-gradient(#777,#fff,#888)}
+.pov-hook{position:absolute;left:71%;top:50%;width:3%;height:4%;background:#caceca;z-index:7}
+.pov-plate{position:absolute;top:10%;height:43%;left:31%;width:38%;border:clamp(8px,1.15vw,17px) ridge #a4a7a8;box-shadow:0 3px 4px #0008,inset 0 4px 5px #0009;transform-origin:top;z-index:5;cursor:pointer}
+.pov-cpu{position:absolute;width:32.6%;aspect-ratio:1;touch-action:none;cursor:grab;filter:drop-shadow(1px 2px 3px #0009);z-index:4}
+.pov-cpu img{position:absolute;width:306.75%;height:269.94%;max-width:none;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+@media(max-width:740px){.pov-mat{min-width:0}.pov-label,.pov-bond{font-size:10px;padding:5px 7px}}
+.pov-bond{cursor:default}.pov-bond.connected:after{content:"";position:absolute;top:100%;left:50%;height:12vh;width:5px;background:linear-gradient(90deg,#070b10,#38414b,#020405)}
+.wgrid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(225px,1fr);padding:16px;gap:22px;align-items:center}
+.wscreen{display:grid;place-items:center;min-height:510px;padding:32px 22px 54px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(138deg,#c7eaff,#72adf9 45%,#003590);border-radius:14px;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#142139;color-scheme:light;overflow-wrap:anywhere}
+.wscreen:before,.wscreen:after{content:"";position:absolute;width:120%;height:100%;left:14%;top:18%;border-radius:45% 55% 42% 60%;transform:rotate(-45deg);background:repeating-radial-gradient(ellipse at 50% 65%,#09299e 12%,#115ef7 18%,#71ccff 22%,#0037be 23%);z-index:-1;box-shadow:0 0 24px #052ab48a}
+.wscreen:after{top:64%;left:-20%;transform:rotate(24deg)}
+.win10{background:linear-gradient(120deg,#082766,#0474d2 75%,#07c1ec)}
+.win10:after,.win10:before,.wscreen:has(.console):before,.wscreen:has(.console):after{display:none}
+.ww{width:min(100%,510px);min-width:0;box-shadow:0 18px 60px #021a5666;background:#f9fbff;border-radius:10px;overflow:hidden;border:1px solid #bccadd}
+.win10 .ww,.win10 .wopts button{border-radius:0!important}
+.wb,.wtask{display:flex;align-items:center;gap:8px;background:#e8f0fc;font-size:13px;padding:9px 14px}
+.wb span,.wopts span{margin-left:auto}
+.wi{padding:26px 30px}
+.wh{font-size:clamp(21px,2vw,27px);font-weight:500;line-height:1.2;margin-bottom:14px;letter-spacing:-.6px}
+.wsub{line-height:1.8;font-size:14px}
+.wlogo{width:40px;aspect-ratio:1;display:block;background:linear-gradient(120deg,#0b99ef,#0347c7);clip-path:polygon(0 0,47% 0,47% 47%,0 47%,0 0,53% 0,100% 0,100% 47%,53% 47%,53% 0,0 0,0 53%,47% 53%,47% 100%,0 100%,0 53%,53% 53%,100% 53%,100% 100%,53% 100%,53% 53%,0 53%);margin-bottom:20px}
+.wopts{display:grid;gap:7px;margin:20px 0 8px}
+#pcSim .ww .wopts button,#pcSim .ww input{display:flex;align-items:center;width:100%;min-width:0;min-height:42px;padding:10px 14px;border:1px solid #c5ced8;background:white;color:#132237;border-radius:5px;font:inherit;text-align:left}
+#pcSim .ww .wopts button:only-child{width:auto;justify-self:end;justify-content:center;min-width:106px;background:#0666b4;color:#fff;border:0}
+#pcSim .ww .wopts button:hover,#pcSim .ww .wopts button:focus-visible{background:#d8ebff;color:#023264;border-color:#0072ba}
+#pcSim .ww input{margin-top:16px;border-bottom:2px solid #0264b7}
+.wscreen:has(.console){background:#18212e}.console{background:#0c1016;color:white;font:14px monospace}.console .wb{background:#282c36}.word .wb,.wtask em{background:#184da2;color:white}.word .wi{background:linear-gradient(#fff,#fff) center/91% 92% no-repeat,#e4e6eb}.chrome input{border-radius:30px!important}
+.wtask{position:absolute;bottom:0;left:0;right:0;justify-content:center;background:#e7f1ffeb;gap:17px;height:43px}
+.win10 .wtask{justify-content:flex-start}.wtask b{background:white;padding:2px 24px;border-radius:15px;font-weight:400}.wtask .wlogo{width:21px;margin:0}.wtask em{padding:1px 5px;font-style:normal;font-weight:bold}.wtask i:last-child{width:22px;height:22px;border-radius:50%;background:radial-gradient(#2883ef 27%,white 28% 35%,transparent 36%),conic-gradient(#ea4335 17%,#fbbc04 17% 51%,#34a853 51% 84%,#ea4335 84%)}
+.wgrid aside{padding:10px 14px 10px 0;font-size:16px;line-height:1.55}
+#pcSim .wgrid h2{font-size:24px;margin:14px 0 6px;line-height:1.2}
+.wgrid progress{display:block;width:100%;height:8px;margin-top:12px;accent-color:#39ddbd}.ww progress{accent-color:#0074cd;height:14px}
+#werror{color:#ffbb95;margin:12px 0}.wstats{padding:12px 0;border-top:1px solid #ffffff30;color:#76e5cd;font-size:14px}.wfoot{font-size:12px;color:#b6c5d9}
+@media(max-width:740px){.wgrid{display:flex;flex-direction:column-reverse;align-items:stretch;gap:12px;padding:10px}.wgrid aside{padding:0 6px;font-size:14px}.wstats,.wfoot{display:inline;font-size:11px;border:0}.wstats:after{content:" · "}.wstats br,.wfoot br{display:none}.wgrid aside progress{margin-top:5px}#pcSim .wgrid h2{font-size:19px;margin:7px 0}.wscreen{min-height:370px;padding:14px 9px 48px;font-size:14px}.wi{padding:16px}.wb span{font-size:10px}.wlogo{width:27px;margin-bottom:12px}.wsub{font-size:13px}.wopts{margin-top:13px}#werror:empty{margin:3px}.wfoot{display:block}#pcSim .ww input{font-size:16px}}
+.clip-scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(125deg,#08151e,#2e4e5c);z-index:12}
+.clip-scene svg{display:block;width:100%;height:100%}
+#pcSim .clip-scene button{position:absolute;left:54%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;font:700 17px system-ui;background:#061527;border:2px solid #74ffdc;color:white;padding:0;box-shadow:0 0 0 6px #7cfad936}
+.clip-scene [data-metal=A]{top:17%}.clip-scene [data-metal=B]{top:49%}.clip-scene [data-metal=C]{top:80%}
+.clip-assembly{transform:translate(22%,10%);transition:transform .8s ease-in-out;filter:drop-shadow(1px 6px 5px #0009)}
+.latched .clip-assembly{transform:none}.latched button,.clip-scene:not(.latched) .clip-ok{display:none}
+.clip-ok{position:absolute;top:23%;right:3%;background:#00271fee;color:#89ffda;font-size:clamp(12px,1.4vw,17px);padding:7px 12px;border-radius:12px}
+.clip-ok:after{content:'';position:absolute;width:2px;height:clamp(30px,5vw,68px);background:#75ffda;left:0;top:100%;transform-origin:top;transform:rotate(27deg)}
+@media(prefers-reduced-motion:reduce){.clip-assembly,.pov-hand{transition:none}}
+@media(max-width:740px){.wfoot br{display:block}.wstats br{display:inline}.wstats:after{content:''}}
+.pin-one{position:absolute;left:26%;top:9%;width:4%;aspect-ratio:1;background:#ffce54;clip-path:polygon(0 0,100% 0,0 100%)}
+.checking .pin-one{display:none}
+.strap-meter{position:absolute;top:4%;left:43%;width:33%;height:28%;border:3px solid #95a4a9;background:linear-gradient(150deg,#334356,#10181f);border-radius:8%;box-shadow:0 6px 12px #0007;text-align:center;z-index:-1;color:white;font:700 clamp(9px,1.1vw,14px) monospace;padding-top:2%}
+.strap-meter span{display:block;background:#241d09;color:#ffdb59;margin:4% auto;width:70%;font-size:1.2em;border:1px solid #58616b}
+.strap-meter.pass span{color:#97ffbb;background:#064635}
+.strap-meter:after{content:'';display:block;width:28%;aspect-ratio:1;border:2px solid #98a5af;background:radial-gradient(#f8fbfc,#364456);border-radius:50%;margin:auto}
+#pcSim .pc-room button{top:81%;gap:10px}
+#pcSim .pc-room button:hover{background:transparent}
+#pcSim .pc-room span{font-weight:650;background:#081827f5;border-color:#96b4bf88;padding:7px 12px}
+#pcSim .pc-room .here span{background:#78f5d9;color:#052624;border-color:#8affdf}
+#pcSim .pc-room:before{content:"";position:absolute;inset:72% 0 0;background:linear-gradient(transparent,#03101e9e)}
+#pcSim .pc-glass strong{font:650 15px system-ui;letter-spacing:.2px}
+#pcSim .pc-camera{flex-wrap:wrap}
+#pcSim .pc-camera button[data-camera=board],#pcSim .pc-camera button[data-camera=marks]{font:600 13px system-ui;width:auto;padding:0 10px}
+#pcSim .nomarks .mount{display:none}
+#pcSim .fit-dimms button{writing-mode:vertical-rl;width:13%;letter-spacing:1px}
+#pcSim .pc-view{background:radial-gradient(ellipse at 45% 30%,#44586b,#1c2b3d 72%)}
+#pcSim .pc-stage{background:none}
+@media(max-width:740px){
+ #pcSim .pc-glass strong{font-size:12px}
+ #pcSim .pc-glass small{font-size:10px}
+ #pcSim .pc-camera{gap:4px}
+ #pcSim .pc-camera button{width:32px;min-height:36px}
+ #pcSim .pc-camera button[data-camera=board],#pcSim .pc-camera button[data-camera=marks]{font-size:11px;padding:0 6px}
+ #pcSim .pc-room{aspect-ratio:1.85}
+ #pcSim .pc-room span{font-size:10px;padding:5px}
+ #pcSim .pc-room button{gap:5px;top:78%}
+ #pcSim button.mount{width:25px;height:25px;font-size:12px}
+}
+#pcSim,#pcSim .pc-glass strong,#pcSim :is(button,select),#pcSim .pc-camera button:is([data-camera=board],[data-camera=marks]){font-family:"Inter","Segoe UI",Arial,sans-serif}
+#pcSim .fit-dimms{background:#0b1521}
+.fit-dimms>img{position:absolute;max-width:none;width:155.5%;height:auto;left:-42.5%;top:-9.09%;pointer-events:none}
+#pcSim .fit-dimms button{position:absolute;top:4%;height:94%;width:5.9%;left:70.55%;background:#00d6c71c;border:1.5px solid #75f9e1;border-radius:4px;color:transparent;font-size:0;text-shadow:none}
+#pcSim .fit-dimms button:last-child{left:76.55%}
+#pcSim .fit-dimms button:after{content:attr(data-fit);position:absolute;top:55%;right:115%;padding:8px 5px;writing-mode:vertical-rl;transform:translateY(-50%);border-radius:6px;font:bold 13px Arial;color:#80ffdf;background:#051c26}
+#pcSim .fit-dimms button:last-child:after{right:auto;left:115%}
+#pcSim .fit-dimms button:hover{background:#37e3b452}

@@ -1,0 +1,163 @@
+:root .st button.pc-promo{width:100%;text-align:left;background:linear-gradient(90deg,#061427 5%,#061427ed 27%,#03122112 83%),url(assets/workshop.webp) right center/75% auto no-repeat,#071321;color:white;border-radius:20px;display:grid;gap:7px;padding:22px;margin:0 0 17px;border:0}
+:root .pc-promo strong{font-size:clamp(20px,3vw,28px);letter-spacing:-.7px;color:white}
+:root .pc-promo small,#pcSim small{font:700 12px/1.5 monospace;letter-spacing:1px;color:#70f4d3}
+:root .pc-promo span{color:#b2f8eb;font-size:14px}
+html:has(#pcSim[open]){overflow:hidden}
+#pcSim{color-scheme:dark;width:min(1020px,96vw);max-width:100%;max-height:94dvh;padding:0;border:1px solid #334764;border-radius:24px;background:#091421;color:#f3f8ff;overscroll-behavior:contain;line-height:1.45}
+#pcSim::backdrop{background:#020913d9;backdrop-filter:blur(8px)}
+#pcSim :is(h2,strong,label){color:#f2f8ff}
+#pcSim h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.65px;margin:5px 0 10px}
+#pcSim p{color:#bdd0e1;font-size:15px;margin-bottom:10px}
+#pcSim :is(button,input,select){background:#18293c;color:#edffff;border:1px solid #344962;border-radius:12px;min-height:43px;padding:10px 14px;font-size:14px;line-height:1.3}
+#pcSim button:hover:enabled,#pcSim button[aria-pressed=true]{background:#165355;border-color:#52ebcd}
+#pcSim button.go{background:#63f1d2;color:#042425;border:0;font-weight:750}
+#pcSim button.go:hover{background:#a2ffed}
+.pc-bar,.pc-steps,.pc-end,.pc-guide{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px}
+.pc-end{color:#98b0c7;font:12px monospace}
+.pc-steps{padding-top:0}
+.pc-steps span{border-top:3px solid #344254;flex:1;color:#99aec4;padding-top:6px;font:12px monospace}
+.pc-steps b{font:600 13px system-ui}
+.pc-steps .pc-current,.pc-steps .past{color:#69e6c7;border-color:currentColor}
+.pc-steps .pc-current{color:#ffca76}
+.pc-room{background:url(assets/workshop.webp) center/cover;aspect-ratio:16/8;position:relative}
+#pcSim .pc-room button{position:absolute;top:55%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;background:none;border:none;padding:0;left:18%;white-space:nowrap}
+#pcSim .pc-room button:nth-child(2){left:50%}
+#pcSim .pc-room button:last-child{left:81%}
+.pc-room i{display:grid;place-items:center;font:700 17px monospace;border:1px solid #d6ffffcc;width:38px;height:38px;background:#07172ac9;border-radius:50%}
+.pc-room .here i,.pc-room button:hover i{background:#70ffdb;color:#032532;box-shadow:0 0 0 7px #52ffdc40,0 0 24px #48ffd9}
+.pc-room span{padding:5px 9px;background:#040f1dec;border:1px solid #b0ccee65;border-radius:30px;font-size:13px}
+.pc-guide h2{margin:0!important}
+#pcNote{padding:6px 0;color:#6bf3cd;font-size:14px}
+#pcNote:empty{display:none}
+#pcNote.bad{color:#ffcb89}
+.pc-shell>#pcNote{padding-inline:22px}
+.pc-split,.pc-build{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px;background:#0f1f31;align-items:center}
+.pc-build{grid-template-columns:1.4fr 1fr}
+.spec{padding:10px;border-bottom:1px solid #34465b;font-size:15px}
+.spec.now{background:#145052;color:#96ffe4;border-radius:8px}
+#pcSim .pick{display:block;width:100%;text-align:left;margin-bottom:12px;padding:18px;font-size:16px}
+.pcb{position:relative;aspect-ratio:1.12;border:6px solid #344153;border-radius:13px;background:repeating-linear-gradient(45deg,transparent 0 9px,#41ccad1c 10px 11px,transparent 12px 15px),repeating-linear-gradient(90deg,#143a43 0 6px,#13333e 7px 8px);box-shadow:inset 0 -5vw #111e2c,inset 0 0 0 4px #0b222b}
+.pcb:before{content:'';position:absolute;inset:17% 47% 53% 23%;background:repeating-linear-gradient(90deg,#9fa68c 0 2px,#706648 2px 4px);border:5px solid #91a3ab;box-shadow:0 0 0 5px #10202a}
+.pcb:after{content:'';position:absolute;left:58%;top:10%;width:17%;height:43%;background:repeating-linear-gradient(90deg,#071219 0 9%,#56727b 9% 13%,#152325 13% 24%);border-block:4px solid #c1d7d9;pointer-events:none}
+.pcb>b{position:absolute;bottom:9%;right:5%;font:10px monospace;color:#9bb5cc}
+#pcSim .slot{position:absolute;z-index:1;transform:translate(-50%,-50%);padding:4px;border:1px dashed #78d5cd;background:#071923f5;font:600 clamp(10px,1.2vw,13px) monospace;max-width:22%;width:22%;min-height:43px;border-radius:6px}
+#pcSim .slot.fitted{opacity:1;border:2px solid #3cede0;background:#105c58;color:white;box-shadow:0 3px 9px #001e22}
+#pcSim .s2,#pcSim .s4{width:38%;max-width:38%}
+#pcSim .s3.fitted{aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#081b28 0deg 18deg,#496880 19deg 38deg);text-shadow:0 1px 3px black}
+#pcSim .s1.fitted{height:38%;width:13%;background:repeating-linear-gradient(#083a31 0 4px,#121c26 4px 19px)}
+.pc-tray{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+#pcSim .part{padding:8px;cursor:grab}
+.pc-console,.pc-task,.pc-record{padding:20px 24px}
+.pc-console{background:#030c12;font:15px/1.45 monospace}
+.pc-log{min-height:225px;margin-top:16px;color:#55ecc1}
+#pcSim .pc-log p{font:14px/1.35 monospace;color:#b8d1df}
+#pcForm{display:flex;align-items:center;gap:8px}
+#pcForm input{flex:1;min-width:0;font-family:monospace}
+#pcSim .cmd{font-family:monospace;color:#92f6dd}
+.pc-record{max-width:630px;margin:auto}
+#pcRecord select{display:block;margin:6px 0 12px;width:100%}
+@media(max-width:740px){
+ #pcSim{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+ .pc-bar,.pc-steps,.pc-end,.pc-guide,.pc-task,.pc-record,.pc-console,.pc-split,.pc-build{padding:12px;gap:10px}
+ .pc-split,.pc-build{grid-template-columns:1fr}
+ .pc-steps b{display:none}
+ .pc-guide{align-items:start;flex-direction:column}
+ .pc-bar strong{font-size:14px}
+ .pc-room{aspect-ratio:1.56}
+ .pc-room span{font-size:11px;padding:5px}
+ .pc-room i{width:31px;height:31px}
+ .pcb{width:min(100%,390px);margin:auto}
+ #pcSim .part{font-size:13px}
+ #pcSim #pcInput{font-size:16px;padding:7px}
+ .spec{padding:6px}
+ .pc-log{min-height:200px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pc-room .here i{animation:beacon 1.8s ease-in-out infinite}
+ @keyframes beacon{50%{box-shadow:0 0 0 13px #52ffdc10,0 0 22px #48ffd9}}
+ .pc-room,.pc-log p:last-child,.pc-build .fitted{animation:pcin .3s ease-out}
+ @keyframes pcin{from{opacity:.22}}
+}
+.pc-post{min-height:355px}
+#pcSim .pc-post p{color:#8df8d9}
+#pcSim .zoomScene{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:grid;align-items:center;background:#081420;z-index:5}
+@media(prefers-reduced-motion:no-preference){.pc-post p{animation:pcin .18s both}}
+.pc-view{border:1px solid #364b63;background:radial-gradient(ellipse at center,#24465b,#091725 76%);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pc-view.expanded{position:fixed;inset:0;z-index:40}
+.pc-glass,.pc-camera,.inspect{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.pc-glass{padding:12px 16px;background:#0d1c2cb5}
+.pc-stage{position:relative;aspect-ratio:1.27;flex:auto;min-height:0;background-image:radial-gradient(#77bfed33 .9px,transparent 1px);background-size:19px 19px}
+.pc-view:is(:fullscreen,.expanded) .pc-stage{aspect-ratio:auto}
+.pc-stage canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+.pc-stage canvas:active{cursor:grabbing}
+#pcSim button.mount{position:absolute;transform:translate(-50%,-50%);width:31px;height:31px;min-height:0;padding:0;border-radius:99px;background:#072535dc;border:1.5px solid #66ead4;color:white;box-shadow:0 0 0 3px #36d7bf30;font:700 13px monospace}
+#pcSim .mount:hover{background:#086454;box-shadow:0 0 0 6px #3af2ae42}
+.pc-camera{justify-content:center;padding:6px}
+#pcSim .pc-camera button{padding:0;width:40px;min-height:38px;font-size:20px}
+.cam-note{font-size:12px;color:#bdcfe3;margin:6px 0;text-align:center}
+.inspect{font-size:14px;margin-bottom:7px}
+#pcSim .inspect select{width:76%;min-width:0}
+.pc-help{margin:10px 0;padding:10px 12px;background:#172e43;border-radius:13px;color:#d9ebfc;font-size:14px}
+#pcSim .pc-help button{display:block;margin-top:8px;font-size:13px}
+.pc-build>div{min-width:0}
+@media(max-width:740px){.pc-stage{aspect-ratio:1.21}.pc-glass{padding:6px 12px}.pc-build{align-items:start}#pcSim .pc-tray .part{min-height:37px;padding:5px}.pc-build h2{font-size:17px!important}.pc-build>div:first-child{width:100%;max-width:470px;margin:auto}.pc-help{font-size:13px}}
+.fault-box{padding:0 22px}
+#pcSim .fault-box button{color:#98f6e2}
+#pcSim #pcNote:not(:empty){padding:8px 10px;background:#092137;border-radius:9px;margin:6px 0}
+#pcSim .pc-build .pc-help{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#pcSim .pc-help button{flex:none;margin:0;max-width:42%}
+@media(max-width:740px){.fault-box{padding:0 12px}.pc-help{padding:7px;margin:4px 0}.pc-help button{padding:5px!important}}
+.pc-stage canvas{filter:drop-shadow(0 10px 10px #0008)}
+.pc-view{background:radial-gradient(ellipse at 40% 45%,#425365,#172837 70%,#0d1822)}
+.pc-stage{aspect-ratio:1.12}
+#pcSim .mount[hidden]{display:none}
+#pcSim .pc-help .guide-text{width:100%}
+.fit-actions{display:flex;gap:7px}
+#pcSim .pc-help .fit-actions button{flex:1;max-width:none;font-size:13px;padding:8px 6px}
+.ram-demo{display:grid;grid-template-columns:60px 1fr;gap:6px;padding:10px 0 5px;font:13px monospace;align-items:center}
+.ram-demo i{height:15px;background:linear-gradient(90deg,#090f18 55%,#ffd46d 55% 58%,#090f18 58%);border:2px solid #73879a}
+.ram-demo i:nth-of-type(n+2){background:linear-gradient(90deg,#e7b64a 55%,#142638 55% 58%,#e7b64a 58%);border:0;border-top:9px solid #328463;height:17px}
+.ram-demo i:nth-of-type(2){transform:scaleX(-1)}
+@media(max-width:740px){.pc-stage{aspect-ratio:1.16}}
+#pcSim .quick-fit{margin:0 22px 15px;padding:12px 15px;background:#132337;border:1px solid #273952;border-radius:16px;display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#pcSim .quick-fit strong{margin-right:auto;font-size:15px}
+#pcSim .quick-fit button{padding:8px 12px;border-radius:22px}
+.fit-layout{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:24px;padding:20px}
+.fit-layout section{min-width:0}
+.fit-steps{display:flex;gap:6px;padding:0 20px}
+.fit-steps span{flex:1;color:#aebed3;font-size:13px;padding-top:9px;border-top:3px solid #344558}
+.fit-steps .ok{color:#63e7c9;border-color:currentColor}
+.fit-steps .hot{color:#ffc37a;border-color:currentColor}
+.fit-actions2{display:flex;gap:7px;flex-wrap:wrap}
+.fit-alert{min-height:55px;margin-top:12px;color:#9cf6df;line-height:1.5;font-size:14px}
+.fit-alert.warn-fit{color:#ffcb84}
+.fit-caption{font:11px monospace;color:#abc0d3;letter-spacing:1px;padding-top:12px}
+.fit-field,.fit-dimms{position:relative;aspect-ratio:1000/880;overflow:hidden;border-radius:16px;background:#192a3b var(--bg,none) center/cover;isolation:isolate;user-select:none;-webkit-user-select:none}
+#pcSim .fit-piece,#pcSim .fit-target{position:absolute;left:50%;padding:0;min-height:0;border:0;border-radius:2px;background:transparent;width:var(--w);height:var(--h);transform:translate(-50%,-50%) rotate(var(--angle,0deg));opacity:1}
+#pcSim .fit-piece{cursor:grab;touch-action:none;filter:drop-shadow(4px 7px 4px #0008)}
+#pcSim .fit-piece img{position:absolute;pointer-events:none;left:50%;top:50%;width:var(--imgw);height:var(--imgh);max-width:none;transform:translate(-50%,-50%)}
+#pcSim .fit-piece.loose{filter:drop-shadow(6px 14px 10px #000b) drop-shadow(0 0 3px #64ffe599)}
+#pcSim .fit-piece.moving{cursor:grabbing;z-index:4;transition:none}
+#pcSim .fit-target{top:var(--ty);border:2px dashed #ffcf74;box-shadow:0 0 0 2px #0008}
+#pcSim .armed .fit-target{border-color:#51ffdc;background:#4afad920}
+#pcSim .fit-frame{position:absolute;inset:9.5% 31.2% 45% 31.2%;border:clamp(9px,1.6vw,18px) solid #a8adb1;border-top-color:#e3e1d9;border-right-color:#878b90;box-shadow:inset 2px 3px 5px #0008,2px 4px 8px #0009;border-radius:6px;pointer-events:none}
+.fit-frame:after{content:'';position:absolute;right:-16%;width:3%;top:0;height:110%;background:linear-gradient(90deg,#444,#fff,#666);box-shadow:2px 3px 4px #0008}
+.fit-chip{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);padding:6px 12px;font-size:12px;border-radius:20px;background:#0a1624ed;white-space:nowrap;pointer-events:none}
+.fit-rail{position:absolute;top:75.8%;left:11.9%;width:76%;height:1.4%;background:linear-gradient(#383738,#131316);pointer-events:none}
+.clip-l,.clip-r{position:absolute;width:3.1%;top:61%;height:14%;background:linear-gradient(90deg,#757e86,#f4f3e4,#777);box-shadow:2px 4px 5px #0008;transform-origin:bottom;border-radius:3px}
+.clip-l{left:8.4%}.clip-r{right:8.4%}
+.left-open .clip-l{transform:rotate(-23deg)}.right-open .clip-r{transform:rotate(23deg)}
+.fit-dimms{display:flex;align-items:center;justify-content:center;gap:4%;background:repeating-linear-gradient(45deg,#1b252f 0 8px,#26333c 8px 9px)}
+.fit-dimms span{color:#142030;background:linear-gradient(115deg,#a0a5a8,#fafafa,#747f89);font:bold 20px monospace;border:6px ridge #949698;width:29%;aspect-ratio:1;display:grid;place-items:center}
+#pcSim .fit-dimms button{height:77%;width:10%;padding:0;border-radius:3px;border-block:13px solid #b1b5b4;box-shadow:4px 5px 7px #0009;background:linear-gradient(90deg,#41464a,#151819 38%,#a58240 45%,#14171a 57%,#484d51);text-shadow:1px 1px 4px black;font-size:16px}
+#pcSim .fit-dimms button:hover{outline:2px solid #6fe7da}
+@media(prefers-reduced-motion:no-preference){.fit-piece,.clip-l,.clip-r{transition:transform .22s,top .18s,left .18s}}
+@media(max-width:740px){.fit-layout{grid-template-columns:1fr;gap:12px;padding:12px}.fit-steps{padding:0 12px}.fit-steps span{font-size:11px}.fit-caption{display:none}#pcSim .quick-fit{margin:0 12px 9px;padding:10px}#pcSim .quick-fit strong{width:100%}#pcSim .quick-fit button{font-size:12px;padding:7px 10px}.fit-field,.fit-dimms{width:min(100%,480px);margin:auto}.fit-alert{min-height:0}}
+.with-cable .inverted img{mask-image:linear-gradient(black 0 65%,transparent 77%);-webkit-mask-image:linear-gradient(black 0 65%,transparent 77%)}
+.fit-couple{position:absolute;inset:19% 0 -19%;touch-action:none;cursor:grab;user-select:none;filter:drop-shadow(2px 10px 8px #000b)}
+.fit-couple img{position:absolute;width:100%;height:100%;pointer-events:none;inset:0}
+.fit-couple img:first-child{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.fit-couple img:last-child{clip-path:inset(0 0 0 var(--cut));transform:translateX(var(--shift,10%))}
+.fit-rail.seated{top:72.7%;height:4%;border-top:2px solid #51535a;background:linear-gradient(#393b3d,#17191a)}
+.fit-shell button{touch-action:manipulation}
+#pcSim .fit-piece{touch-action:none}
